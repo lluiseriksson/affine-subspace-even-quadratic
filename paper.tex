@@ -133,7 +133,7 @@ In particular:
   \[
     \lambda^*(d, 2^{d-1}) \le \lambda^*(d + 2^d - 3, d, 2^{d-1}) \le 1 - \bigl(1 - 2^{3 - 2^d}\bigr) 2^{-d} \qquad (\forall d \ge 3),
   \]
-  which matches Xu's exact identity $\lambda^*(d, 2^{d-1}) = 1 - 2^{-d}$~\cite[Theorem~1.4]{Xu2026} up to a doubly-exponential residual $2^{3 - d - 2^d}$ (already $< 2^{-17}$ at $d = 4$).
+  which matches Xu's exact identity $\lambda^*(d, 2^{d-1}) = 1 - 2^{-d}$~\cite[Theorem~1.4]{Xu2026} up to a doubly-exponential residual $2^{3 - d - 2^d}$ (already $2^{-17}$ at $d = 4$).
 \end{enumerate}
 \end{theorem}
 
@@ -463,7 +463,7 @@ We prove by induction on $m = 1, \dots, m_k = 2^k - 3$ that $\underline{\rho}_{\
 For $\underline{\rho}_{\mathrm{eq}}^{(m)}$, fix any $t' \in [t_{\min}, M]$.
 \begin{itemize}
   \item If $t' \le 2^d$, choosing $r = m$ in~\eqref{eq:hier-eq} (where $\underline{\rho}_{\mathrm{eq}}^{(0)} = 0 < 1 = \underline{\rho}_{\mathrm{neq}}^{(0)}$) and applying Lemma~\ref{lem:regime1} gives $\max_r (\cdots) \ge f_1(t') > L(m)$.
-  \item If $2^d \le t' \le M$, Lemma~\ref{lem:regime2} yields $r \in \{1, \dots, m - 1\}$ with $\underline{p}_r(t') > 1/4$ (and note $\underline{p}_r(t') \le p_{\mathrm{neq}}(V, r) \le 1$). Setting $\ell := m - r \in \{1, \dots, m - 1\}$, we evaluate the $r$-th term of~\eqref{eq:hier-eq} in both cases:
+  \item If $2^d \le t' \le M$, Lemma~\ref{lem:regime2} yields $r \in \{1, \dots, m - 1\}$ with $\underline{p}_r(t') > 1/4$ (and directly from its definition, $\underline{p}_1(t') = t'/M \le 1$, while for $2 \le r \le m - 1$ we have $\underline{p}_r(t') \le c_1(d+m, r)\, t' = u < 1$ from the proof of Lemma~\ref{lem:regime2}). Setting $\ell := m - r \in \{1, \dots, m - 1\}$, we evaluate the $r$-th term of~\eqref{eq:hier-eq} in both cases:
   \begin{itemize}
     \item If $\underline{\rho}_{\mathrm{neq}}^{(\ell)} < \underline{\rho}_{\mathrm{eq}}^{(\ell)}$, the $r$-th term of~\eqref{eq:hier-eq} equals $\underline{\rho}_{\mathrm{neq}}^{(\ell)} \ge R(\ell) = L(m) + 2^{-\ell}\bigl(1 - (\ell + 1 - 2^{-r})\alpha + 2\beta\bigr) > L(m)$, since $(\ell + 1)\alpha \le m\alpha < 1$.
     \item If $\underline{\rho}_{\mathrm{neq}}^{(\ell)} \ge \underline{\rho}_{\mathrm{eq}}^{(\ell)}$, then because $\underline{p}_r(t') \in (1/4, 1]$, the convex combination $(1 - \underline{p}_r(t'))\underline{\rho}_{\mathrm{eq}}^{(\ell)} + \underline{p}_r(t')\underline{\rho}_{\mathrm{neq}}^{(\ell)}$ is monotone non-decreasing in $\underline{\rho}_{\mathrm{eq}}^{(\ell)}$, $\underline{\rho}_{\mathrm{neq}}^{(\ell)}$, and $\underline{p}_r(t')$, giving

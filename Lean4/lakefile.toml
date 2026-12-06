@@ -1,0 +1,6 @@
+name = "EvenAffineQuadratic"
+version = "1.0.0"
+defaultTargets = ["EvenAffineQuadratic"]
+
+[[lean_lib]]
+name = "EvenAffineQuadratic"

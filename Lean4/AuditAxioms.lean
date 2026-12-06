@@ -1,0 +1,31 @@
+import EvenAffineQuadratic.MainTheorems
+
+#print axioms EvenAffineQuadratic.r1_signed_deviations_nonzero
+#print axioms EvenAffineQuadratic.r2_signed_sums_at_least_two_nonzero
+#print axioms EvenAffineQuadratic.r2_count_at_least_two
+#print axioms EvenAffineQuadratic.bonferroni_pointwise_kernel
+#print axioms EvenAffineQuadratic.complementary_pair_obstruction
+#print axioms EvenAffineQuadratic.c1_strictly_lt_inv_pow2
+#print axioms EvenAffineQuadratic.c1_strictly_gt_scaled
+#print axioms EvenAffineQuadratic.c2_lt_c1_sq_step
+#print axioms EvenAffineQuadratic.normalized_y_quad_dominance
+#print axioms EvenAffineQuadratic.ymin_strictly_increasing_in_d
+#print axioms EvenAffineQuadratic.complement_r2_dominance
+#print axioms EvenAffineQuadratic.regime1_peak_dominance
+#print axioms EvenAffineQuadratic.dyadic_u_quad_gt_quarter
+#print axioms EvenAffineQuadratic.dyadic_r1_gt_quarter
+#print axioms EvenAffineQuadratic.dyadic_interval_u_bounds
+#print axioms EvenAffineQuadratic.thm1_R_base_exact
+#print axioms EvenAffineQuadratic.thm1_R_recurrence_exact
+#print axioms EvenAffineQuadratic.thm1_regime2_bracket_nonneg
+#print axioms EvenAffineQuadratic.thm1_boundary_beta_zero
+#print axioms EvenAffineQuadratic.sym1_closed_form
+#print axioms EvenAffineQuadratic.sym2_closed_form
+#print axioms EvenAffineQuadratic.sym3_closed_form
+#print axioms EvenAffineQuadratic.second_order_gap_coeff
+#print axioms EvenAffineQuadratic.concave_quadratic_interval_min
+#print axioms EvenAffineQuadratic.k1_m2_asymptotic_89_128
+#print axioms EvenAffineQuadratic.thm2_barrier_checks
+#print axioms EvenAffineQuadratic.thm3_hypercube_affine_even_separation
+#print axioms EvenAffineQuadratic.thm3_exponential_deficit_separation
+#print axioms EvenAffineQuadratic.f2_4_both_orbits_bonferroni_exact

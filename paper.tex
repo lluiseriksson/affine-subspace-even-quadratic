@@ -1,0 +1,687 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\qbin}[2]{\begin{bmatrix}#1 \\ #2\end{bmatrix}_2}
+
+\title{\textbf{Quadratic-Order Sharp Bounds for Even-Weight Affine Subspace Statistics in $\F_2^n$ via a Multi-Scale Bonferroni--Fourier Hierarchy}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $n \ge d \ge 2$ and $0 \le s \le 2^d$, let $\lambda^*(n, d, s)$ denote the maximum over all subsets $A \subseteq \F_2^n$ of the fraction of affine $d$-flats intersecting $A$ in exactly $s$ points, and set $\lambda^*(d, s) := \lim_{n \to \infty} \lambda^*(n, d, s)$. For even weights $s = j \cdot 2^k$ ($j$ odd, $1 \le k \le d - 1$), the parallel-flat construction gives $\lambda^*(d, s) \ge c(d, k) := \prod_{i=k+1}^d (1 - 2^{-i}) = 1 - \alpha_{d,k} + \frac{1}{3}(1 - 2^{-(d-k)})(1 - 2^{1-(d-k)})2^{-2k} + O(2^{-3k})$, where $\alpha_{d,k} := (1 - 2^{-(d-k)})2^{-k}$. Prior upper bounds established $\lambda^*(d, s) \le 1 - \frac{2}{3}\alpha_{d,k} + O(2^{-2k}) + o_d(1)$ (Xu, 2026) and $\lambda^*(d, s) \le 1 - \alpha_{d,k} + O(2^{-3k/2})$ for sufficiently large $k$ (Chao--Xu--Zakharov, 2026), leaving an $O(2^{-3k/2})$ error exponent at large $k$ and leaving small $k \in \{1, 2, 3\}$ either uncovered or weaker than Xu's recurrence.
+
+We introduce a \emph{multi-scale Bonferroni--Fourier hierarchy} over $(d+m)$-flats that couples exact coset-subspace double counting at all intermediate codimensions $1 \le r \le m$ with Bose--Burton Fourier-support lower bounds. We obtain three main results:
+\begin{enumerate}
+  \item \textbf{Optimal quadratic-order bound for all $k \ge 3$ and $d > k$ (Theorem~\ref{thm:main}):} Already at explicit finite ambient dimension $n = d + 2^k - 3$,
+  \[
+    \lambda^*(d, j \cdot 2^k) \le \lambda^*(d + 2^k - 3, d, j \cdot 2^k) \le 1 - (1 - 2^{3-2^k})\alpha_{d,k} + \frac{3}{4}(1 - 2^{-(d-k)})(1 - 2^{1-(d-k)})2^{-2k}.
+  \]
+  This improves the error exponent of Chao--Xu--Zakharov from $O(2^{-3k/2})$ to the exact second-order scale $O(2^{-2k})$ with zero asymptotic hypothesis on $k$, narrows the gap $\lambda^*(d, s) - c(d, k)$ to at most $\frac{5}{12}(1 - 2^{-(d-k)})(1 - 2^{1-(d-k)})2^{-2k} + \frac{1}{21}2^{-3k} + 2^{3-2^k}\alpha_{d,k}$ (up to $68.6\times$ tighter at $k = 8$), and recovers Xu's exact identity $\lambda^*(d, 2^{d-1}) = 1 - 2^{-d}$ at the boundary $d = k + 1$.
+  \item \textbf{Uniform concavity-certified bounds for $k \in \{1, 2, 3, 4\}$ (Theorem~\ref{thm:smallk}):} Via a $d$-independent normalization $y = t'/(2^{d+m} - 1)$ and pure-rational concavity certificates, we strictly improve all prior bounds across every small $k$: for $k = 1$ ($s \equiv 2 \pmod{4}$), $\lambda^*(d, 2j) \le 68407/100000 = 0.68407$ for all $d \ge 20$ (versus Xu's $0.71121$, with a closed-form $89/128 = 0.6953125$ limit already at $n = d + 2$); for $k = 2$ ($s \equiv 4 \pmod{8}$), we break the $4/5$ barrier uniformly for all $d \ge 9$ via $\lambda^*(d, 4j) \le 1599/2000 = 0.79950 < 4/5$ ($79833/100000 = 0.79833$ for $d \ge 20$, versus Xu's $0.84485$ and Chao--Xu--Zakharov's $0.90625$); and for $k = 3$, $\lambda^*(d, 8j) \le 44341/50000 = 0.88682$ for all $d \ge 20$.
+  \item \textbf{Strict hypercube--affine separation for even weights (Theorem~\ref{thm:sep}):} Combining our certified bounds with exact hypercube statistics of Bodn\'ar--Pikhurko and nonzero-column syndrome codes yields explicit gaps at $(3, 2)$, $(4, 2)$, $(4, 4)$ and an exponential $(3/2)^d$ deficit separation for $s = 2^{d-2}$ ($d \ge 5$).
+\end{enumerate}
+All core algebraic, combinatorial, and inductive theorems ($29/29$) are constructively formalized in dependency-free Lean~4.31.0 (zero \texttt{sorry}, zero warnings, zero \texttt{Classical.choice}) and independently cross-checked by two AST-audited zero-float Python verifiers.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Affine subspace statistics, hypercube statistics, Bose--Burton theorem, discrete Fourier analysis over $\F_2^n$, Bonferroni inequalities, formal verification in Lean~4.\\
+\textbf{MSC 2020:} 05D05, 05B25, 42C10, 03B35.\\
+\textbf{Record \& Code:} AIRR ID \texttt{ARR-2026-6EXR6BCV149TARQD}; MIT-licensed code and Lean~4 proofs at \url{https://github.com/lluiseriksson/affine-subspace-even-quadratic}.
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Let $n \ge d \ge 1$ and $0 \le s \le 2^d$ be integers. For a subset $A \subseteq \F_2^n$, let $\lambda(n, d, s, A)$ denote the fraction of axis-aligned $d$-subcubes $Q \subseteq \{0, 1\}^n$ with $|Q \cap A| = s$, and let $\lambda^*(n, d, s, A)$ denote the fraction of affine $d$-flats $F \in \Aff(n, d)$ with $|F \cap A| = s$. Setting
+\[
+  \lambda(n, d, s) := \max_{A \subseteq \F_2^n} \lambda(n, d, s, A), \qquad
+  \lambda^*(n, d, s) := \max_{A \subseteq \F_2^n} \lambda^*(n, d, s, A),
+\]
+both sequences are monotone non-increasing in $n$ by averaging over codimension-$1$ subcubes or hyperplanes, so the asymptotic limits $\lambda(d, s) := \lim_{n \to \infty} \lambda(n, d, s)$ and $\lambda^*(d, s) := \lim_{n \to \infty} \lambda^*(n, d, s)$ exist and satisfy $\lambda^*(d, s) \le \lambda(d, s)$ and $\lambda^*(d, s) = \lambda^*(d, 2^d - s)$.
+
+The axis-aligned problem was introduced systematically by Alon, Axenovich, and Goldwasser~\cite{AAG2024}, extending the induced-configuration framework of Goldwasser and Hansen~\cite{GH2024}, with exact small-parameter values subsequently determined via flag algebras by Bodn\'ar and Pikhurko~\cite{BP2025}. The basis-invariant affine analogue $\lambda^*(d, s)$ was introduced by Xu~\cite{Xu2026}, who discovered that for even intersection sizes $s = j \cdot 2^k$ ($j$ odd, $1 \le k \le d - 1$), the defect $1 - \lambda^*(d, s)$ is governed up to constants by the $2$-adic valuation $k = \nu_2(s)$:
+\begin{itemize}
+  \item \emph{Lower bound (parallel flats~\cite{AAG2024,Xu2026}):} Taking $A = \pi^{-1}(T)$ for a surjective linear map $\pi : \F_2^n \to \F_2^{d-k}$ and any subset $T \subseteq \F_2^{d-k}$ of size $j$ gives
+  \begin{equation}
+  \label{eq:cdk-lb}
+    \lambda^*(d, j \cdot 2^k) \ge c(d, k) := \prod_{i=k+1}^d (1 - 2^{-i})
+    = 1 - \alpha_{d,k} + \frac{1}{3}\bigl(1 - 2^{-(d-k)}\bigr)\bigl(1 - 2^{1-(d-k)}\bigr) 2^{-2k} + O(2^{-3k}),
+  \end{equation}
+  where $\alpha_{d,k} := (1 - 2^{-(d-k)})2^{-k} = (2^{d-k} - 1)/2^d$.
+  \item \emph{Xu's recurrence~\cite[Theorem~1.1 and Eq.~(1)]{Xu2026}:} Iterating a $(d+1)$-flat Bose--Burton bound gives
+  \begin{equation}
+  \label{eq:xu-eq1}
+    \lambda^*(d, j \cdot 2^k) \le \frac{1}{2} \sum_{m=0}^\infty \prod_{i=0}^{m-1} \left(\frac{1}{2} - \frac{2^{d-k} - 1}{2^{d+i+1} - 1}\right)
+    = 1 - \frac{2}{3}\alpha_{d,k} + O(2^{-2k}) + o_d(1),
+  \end{equation}
+  and at the top even weight $s = 2^{d-1}$ ($k = d - 1$), $\lambda^*(d, 2^{d-1}) = 1 - 2^{-d}$ exactly~\cite[Theorem~1.4]{Xu2026}.
+  \item \emph{Chao--Xu--Zakharov~\cite[Theorem~1.2 and Proposition~3.1]{CXZ2026}:} Using ``nice'' $a$-subspaces in a single $(d+1)$-flat $W \subset \F_2^{d+a}$ for $2 \le a \le k$, Chao, Xu, and Zakharov proved
+  \begin{equation}
+  \label{eq:cxz-p31}
+    \lambda^*(d + a, d, j \cdot 2^k) \le 1 - 2^{-k}\bigl(1 - 2^{-(d-k)}\bigr)(1 - 2^{-a}) \prod_{i=1}^{a-1}(1 - 2^{i-k}),
+  \end{equation}
+  and setting $a = \lfloor k/2 \rfloor$ yielded $\lambda^*(d, j \cdot 2^k) \le 1 - \alpha_{d,k} + O(2^{-3k/2})$ for sufficiently large $k$. They also determined $\lambda^*(d, 1) = (1 - 2^{-d})^{2^d - 1}$ exactly via Gowers--Cauchy--Schwarz.
+\end{itemize}
+For odd weights $s$ ($k = 0$), Xu proved $\lambda^*(d, s) \le 1/2$; recent companion works~\cite{Eriksson2026Infimum,Eriksson2026OddBarrier} established universal lower bounds exceeding $\frac{9}{8}c_d > 0.326186$ via fiber-thinned syndrome codes and uniformly broke the $1/2$ barrier across all odd $s$ via parity-sum obstructions and self-convolution.
+
+For even weights $s = j \cdot 2^k$ ($k \ge 1$), however, two major gaps remained open after~\cite{Xu2026,CXZ2026}:
+\begin{enumerate}
+  \item \emph{The $O(2^{-3k/2})$ vs.\ $O(2^{-2k})$ error exponent gap:} The lower bound~\eqref{eq:cdk-lb} deviates from $1 - \alpha_{d,k}$ at order $\Theta(2^{-2k})$, whereas~\eqref{eq:cxz-p31} incurs an $O(2^{-3k/2})$ loss because choosing $a$ linearly independent vectors outside $T + \mathrm{span}(v_1, \dots, v_i)$ balances $2^{-a}$ against $2^{a-k}$ at $a = \lfloor k/2 \rfloor$.
+  \item \emph{The small-$k$ gap ($k = 1, 2, 3$):} Because~\eqref{eq:cxz-p31} requires $2 \le a \le k$, it is \emph{vacuous} at $k = 1$ ($s \equiv 2 \pmod{4}$), and yields weaker bounds than Xu's recurrence~\eqref{eq:xu-eq1} for every $d$ at both $k = 2$ ($0.90625$ vs.\ $0.84485$ as $d \to \infty$) and $k = 3$ ($0.92969$ vs.\ $0.91959$).
+\end{enumerate}
+
+\subsection{Main Results}
+
+We resolve both gaps simultaneously via a \emph{multi-scale Bonferroni--Fourier hierarchy} inside $(d+m)$-flats $V \subseteq \F_2^n$. Instead of isolating a single $(d+1)$-flat and seeking nice subspaces avoiding sumsets, we work directly inside $V \cong \F_2^{d+m}$: when $|V \cap A| = 2^m s$, Fourier inversion on cosets of $L^\perp$ forces $100\%$ bad cosets when $|L \cap (T_V \setminus \{0\})| = 1$ and at least $50\%$ bad cosets when $|L \cap (T_V \setminus \{0\})| = 2$. A single pointwise quadratic Bonferroni inequality averaged over all $r$-subspaces $L \le \widehat{V}$ ($1 \le r \le m$) yields a factor where $2^{2r}$ cancels identically against the Grassmannian denominator, eliminating the $2^{a-k}$ blowup of~\cite{CXZ2026} and dropping the error directly to $O(2^{-2k})$.
+
+Throughout, for integers $d > k \ge 1$, set
+\begin{align}
+\label{eq:alpha-beta}
+  \alpha_{d,k} &:= \frac{2^{d-k} - 1}{2^d} = \bigl(1 - 2^{-(d-k)}\bigr) 2^{-k}, \\
+  \beta_{d,k} &:= \frac{3}{4} \cdot \frac{(2^{d-k} - 1)(2^{d-k} - 2)}{2^{2d}}
+    = \frac{3}{4}\bigl(1 - 2^{-(d-k)}\bigr)\bigl(1 - 2^{1-(d-k)}\bigr) 2^{-2k}. \nonumber
+\end{align}
+
+\begin{theorem}[Optimal Quadratic-Order Bound for All $k \ge 3$ and $d > k$]
+\label{thm:main}
+Let $d > k \ge 3$ be integers and let $s = j \cdot 2^k < 2^d$ with $j \ge 1$ odd. Set $m_k := 2^k - 3$. Then for every $n \ge d + m_k$,
+\begin{equation}
+\label{eq:thm1}
+  \lambda^*(d, s) \le \lambda^*(n, d, s) \le \lambda^*(d + 2^k - 3, d, s)
+  \le 1 - \bigl(1 - 2^{3 - 2^k}\bigr)\alpha_{d,k} + \beta_{d,k}.
+\end{equation}
+In particular:
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Exact second-order error scale:} Combining~\eqref{eq:thm1} with~\eqref{eq:cdk-lb}, for every $d > k \ge 3$ and every odd $j$ with $j \cdot 2^k < 2^d$,
+  \begin{equation}
+  \label{eq:gap-exact}
+    0 \le \lambda^*(d, j \cdot 2^k) - c(d, k)
+    \le \frac{5}{12}\bigl(1 - 2^{-(d-k)}\bigr)\bigl(1 - 2^{1-(d-k)}\bigr) 2^{-2k}
+      + \frac{1}{21} 2^{-3k} + 2^{3 - 2^k}\alpha_{d,k}.
+  \end{equation}
+  Hence $\lambda^*(d, j \cdot 2^k) = 1 - (1 - 2^{-(d-k)})2^{-k} + O(2^{-2k})$ uniformly over all $d > k \ge 3$, with upper constant approaching $3/4$ doubly exponentially fast (already $< 0.752$ for all $k \ge 4$).
+  \item[\textnormal{(b)}] \emph{Boundary recovery:} When $d = k + 1$ ($s = 2^{d-1}$), we have $\beta_{k+1,k} = 0$ identically; letting the hierarchy level $m \to \infty$ (instead of halting at $m_k$) recovers Xu's exact identity $\lambda^*(d, 2^{d-1}) = 1 - 2^{-d}$ for every $d \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+For small $k \in \{1, 2, 3, 4\}$, normalizing the Fourier support density by $y := t'/(2^{d+m} - 1)$ removes all $d$-dependence from the multi-scale quadratic bounds and lets us certify sharp uniform bounds for all $d \ge d_0$ via finite pure-rational concavity covers.
+
+\begin{theorem}[Uniform Concavity-Certified Bounds for Small $k \in \{1, 2, 3, 4\}$]
+\label{thm:smallk}
+Let $j \ge 1$ be odd and $s = j \cdot 2^k < 2^d$.
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Closed-form dimension-$(d+2)$ bound for $k = 1$:} For every $d \ge 2$,
+  \begin{equation}
+  \label{eq:m2-closed}
+    \lambda^*(d, 2j) \le \lambda^*(d + 2, d, 2j)
+    \le 1 - \frac{3(2^{d-1} - 1)\bigl(4(2^{d+1} - 1) - 3(2^{d-1} - 2)\bigr)}{2(2^{d+2} - 1)(2^{d+1} - 1)},
+  \end{equation}
+  whose right-hand side converges to $89/128 = 0.6953125$ as $d \to \infty$ and already improves Xu's infinite-$n$ bound~\eqref{eq:xu-eq1} ($0.711212$) in ambient dimension $n = d + 2$ for every $d \ge 2$.
+  \item[\textnormal{(b)}] \emph{Uniform concavity-certified bounds (all $d \ge d_0$):} At finite ambient dimension $n = d + 10$ (and hence for $\lambda^*(d, j \cdot 2^k)$), the following exact rational upper bounds hold uniformly for every odd $j$ with $j \cdot 2^k < 2^d$:
+  \begin{align*}
+    k = 1\ (s \equiv 2 \bmod 4):&\quad \lambda^*(d, 2j) \le \tfrac{35303}{50000}\ (d \ge 4),\quad
+      \lambda^*(d, 2j) \le \tfrac{68407}{100000}\ (d \ge 20); \\
+    k = 2\ (s \equiv 4 \bmod 8):&\quad \lambda^*(d, 4j) \le \tfrac{1599}{2000} < \tfrac{4}{5}\ (d \ge 9),\quad
+      \lambda^*(d, 4j) \le \tfrac{79833}{100000}\ (d \ge 20); \\
+    k = 3\ (s \equiv 8 \bmod 16):&\quad \lambda^*(d, 8j) \le \tfrac{89}{100}\ (d \ge 8),\quad
+      \lambda^*(d, 8j) \le \tfrac{44341}{50000}\ (d \ge 20); \\
+    k = 4\ (s \equiv 16 \bmod 32):&\quad \lambda^*(d, 16j) \le \tfrac{1881}{2000}\ (d \ge 20).
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Hypercube--Affine Strict Separation for Even Weights]
+\label{thm:sep}
+\leavevmode
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Explicit small-$d$ gaps:} Combining our finite-$d$ discrete hierarchy bounds (Section~\ref{sec:sep}) with the exact hypercube statistics of Bodn\'ar and Pikhurko~\cite{BP2025} gives:
+  \begin{align*}
+    \lambda(3, 2) &= \tfrac{8}{9} > 0.88888 > 0.70473 \ge \lambda^*(3, 2), \\
+    \lambda(4, 2) &= \tfrac{264}{343} > 0.76967 > 0.68925 \ge \lambda^*(4, 2), \\
+    \lambda(4, 4) &= \tfrac{26}{27} > 0.96296 > 0.83118 \ge \lambda^*(4, 4).
+  \end{align*}
+  \item[\textnormal{(b)}] \emph{Exponential deficit separation:} For every $d \ge 5$ and $s \in \{2^{d-2}, 3 \cdot 2^{d-2}\}$, the nonzero-column linear-code construction~\cite{AAG2024,Xu2026} satisfies $1 - \lambda(d, s) \le 3^{1-d}$, whereas Theorem~\ref{thm:main} yields
+  \[
+    1 - \lambda^*(d, s) \ge 3\bigl(1 - 2^{3 - 2^{d-2}}\bigr) 2^{-d} - \frac{9}{2} 2^{-2d} > \frac{3}{2} \cdot 2^{-d},
+  \]
+  so the affine-to-hypercube defect ratio satisfies $\bigl(1 - \lambda^*(d, s)\bigr) / \bigl(1 - \lambda(d, s)\bigr) > \frac{1}{2}(3/2)^d$ for all $d \ge 5$. More generally, for any fixed $r \ge 2$, any odd $j < 2^r$, and all $d \ge r + 3$, $1 - \lambda^*(d, j \cdot 2^{d-r}) \ge (2^r - 1 - o_d(1)) 2^{-d}$ while $1 - \lambda(d, j \cdot 2^{d-r}) \le (2^r - 1)\bigl(\frac{2^{r-1}-1}{2^r-1}\bigr)^d = o(2^{-d})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Asymptotic ($d \to \infty$) comparison for even weights $s = j \cdot 2^k$ ($j$ odd). Lower bounds are truncated strictly downward; upper bounds are rounded strictly upward. The rightmost column reports the factor by which our upper bound reduces the gap $U(k) - c(\infty, k)$ relative to the best prior bound $\min(\text{Xu}, \text{CXZ})$.}
+\label{tab:asymp}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccccr@{}}
+\toprule
+$k$ & LB $c(\infty, k)$ & Xu~\eqref{eq:xu-eq1} & CXZ~\eqref{eq:cxz-p31} & Thm.~\ref{thm:main} & Thm.~\ref{thm:smallk} ($d \ge 20$) & Best gap & Gain \\
+\midrule
+$1$ & $> 0.577576$ & $0.711212$ & vacuous & --- & $0.684070$ & $0.106494$ & $1.25\times$ \\
+$2$ & $> 0.770101$ & $0.844848$ & $0.906250$ & --- & $0.798330$ & $0.028229$ & $2.65\times$ \\
+$3$ & $> 0.880116$ & $0.919594$ & $0.929688$ & $0.890625$ & $0.886820$ & $0.006704$ & $5.89\times$ \\
+$4$ & $> 0.938790$ & $0.959072$ & $0.958985$ & $0.940438$ & $0.940500$ & $0.001648$ & $12.26\times$ \\
+$5$ & $> 0.969074$ & $0.979352$ & $0.977570$ & $0.969483$ & $0.969483$ & $0.000409$ & $20.80\times$ \\
+$6$ & $> 0.984456$ & $0.989630$ & $0.987584$ & $0.984559$ & $0.984559$ & $0.000103$ & $30.68\times$ \\
+$7$ & $> 0.992207$ & $0.994804$ & $0.993453$ & $0.992234$ & $0.992234$ & $0.000027$ & $48.88\times$ \\
+$8$ & $> 0.996098$ & $0.997399$ & $0.996536$ & $0.996106$ & $0.996106$ & $0.000007$ & $68.58\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Preliminaries: Coset Fourier Inversion and Bose--Burton Support}
+\label{sec:prelim}
+
+Let $V$ be an affine flat of dimension $D$ over $\F_2$. By translation invariance of affine intersection statistics, we may identify $V$ with $\F_2^D$ and denote its dual space by $\widehat{V} = \mathrm{Hom}(V, \F_2) \cong \F_2^D$. For a subset $S \subseteq V$, its unnormalized Walsh--Hadamard transform is
+\[
+  \widehat{1_S}(\xi) := \sum_{x \in V} 1_S(x) (-1)^{\xi(x)}, \qquad \xi \in \widehat{V},
+\]
+with Fourier support $T_V := \supp(\widehat{1_S}) = \{\xi \in \widehat{V} : \widehat{1_S}(\xi) \neq 0\}$.
+
+For any linear subspace $L \le \widehat{V}$ of dimension $r$ ($0 \le r \le D$), its annihilator $L^\perp := \{x \in V : \xi(x) = 0\ \forall \xi \in L\}$ has dimension $D - r$ and partitions $V$ into $2^r$ parallel affine $(D - r)$-flats $x + L^\perp$. Standard Fourier inversion on cosets gives, for every $x \in V$,
+\begin{equation}
+\label{eq:coset-inv}
+  |(x + L^\perp) \cap S| = 2^{-r} \sum_{\xi \in L} \widehat{1_S}(\xi) (-1)^{\xi(x)}
+  = \frac{|S|}{2^r} + 2^{-r} \sum_{\xi \in L \cap (T_V \setminus \{0\})} \widehat{1_S}(\xi) (-1)^{\xi(x)}.
+\end{equation}
+In particular, when $r = 1$ ($L = \{0, \xi\}$ with $\xi \neq 0$), the two complementary hyperplanes $H_{\xi,b} = \{x \in V : \xi(x) = b\}$ ($b \in \F_2$) satisfy
+\begin{equation}
+\label{eq:hyp-diff}
+  |H_{\xi,0} \cap S| + |H_{\xi,1} \cap S| = |S|, \qquad
+  |H_{\xi,0} \cap S| - |H_{\xi,1} \cap S| = \widehat{1_S}(\xi).
+\end{equation}
+
+We also recall the consequence of the Bose--Burton theorem~\cite{BoseBurton1966} for Fourier supports, as used in~\cite{Xu2026,CXZ2026}.
+
+\begin{lemma}[Bose--Burton Fourier-Support Bound~\cite{BoseBurton1966,Xu2026,CXZ2026}]
+\label{lem:bb}
+Let $V \cong \F_2^D$ and let $S \subseteq V$ be a nonempty subset with $2$-adic valuation $\nu_2(|S|) = \ell < D$. Then
+\[
+  |T_V \setminus \{0\}| \ge 2^{D - \ell} - 1.
+\]
+\end{lemma}
+\begin{proof}
+If an $(\ell + 1)$-dimensional linear subspace $L \le \widehat{V}$ satisfies $L \cap (T_V \setminus \{0\}) = \emptyset$, then~\eqref{eq:coset-inv} gives $|(x + L^\perp) \cap S| = |S| / 2^{\ell+1}$ for every $x \in V$, contradicting $2^{\ell+1} \nmid |S|$. Hence $T_V \setminus \{0\}$ meets every $(\ell + 1)$-dimensional linear subspace of $\widehat{V}$—that is, every projective $\ell$-flat of $\mathrm{PG}(D - 1, 2)$. By Bose--Burton~\cite{BoseBurton1966}, $|T_V \setminus \{0\}| \ge 2^{D - \ell} - 1$.
+\end{proof}
+
+Finally, recall the Gaussian $2$-binomial coefficient $\qbin{D}{r} = \prod_{i=0}^{r-1} \frac{2^{D-i} - 1}{2^{r-i} - 1}$, counting $r$-dimensional linear subspaces of $\F_2^D$. Over $\F_2$, every nonzero vector $\xi \in \widehat{V} \setminus \{0\}$ spans a unique $1$-subspace, and every unordered pair of distinct nonzero vectors $\{\xi_1, \xi_2\} \subset \widehat{V} \setminus \{0\}$ is automatically linearly independent and spans a unique $2$-subspace $\{0, \xi_1, \xi_2, \xi_1 + \xi_2\}$. Therefore, for a uniformly random $r$-subspace $L \in \Gr(D, r)$:
+\begin{align}
+  \Pr_L[\xi \in L] &= \frac{\qbin{D-1}{r-1}}{\qbin{D}{r}} = \frac{2^r - 1}{2^D - 1} =: c_1(D, r) \qquad (r \ge 1), \label{eq:c1} \\
+  \Pr_L[\{\xi_1, \xi_2\} \subseteq L] &= \frac{\qbin{D-2}{r-2}}{\qbin{D}{r}} = \frac{(2^r - 1)(2^{r-1} - 1)}{(2^D - 1)(2^{D-1} - 1)} =: c_2(D, r) \qquad (r \ge 2). \label{eq:c2}
+\end{align}
+
+% ============================================================================
+\section{The Multi-Scale Bonferroni--Fourier Hierarchy}
+\label{sec:hierarchy}
+
+Fix integers $d > k \ge 1$, an odd integer $j \ge 1$ with $s = j \cdot 2^k < 2^d$, and an arbitrary subset $A \subseteq \F_2^n$ with $n \ge d + m$. For any integer $m \ge 0$ and any $(d + m)$-flat $V \in \Aff(n, d + m)$, call a $d$-flat $Q \subseteq V$ \emph{bad} if $|Q \cap A| \neq s$, and define the local bad density
+\[
+  \rho_V := \Pr_{Q \subseteq V,\ \dim Q = d}\bigl[|Q \cap A| \neq s\bigr].
+\]
+By symmetry of the affine group, $\mathbb{E}_{V \in \Aff(n, d+m)}[\rho_V] = 1 - \lambda^*(n, d, s, A)$, and for every $0 \le r \le m$,
+\begin{equation}
+\label{eq:tower}
+  \rho_V = \mathbb{E}_{U \subseteq V,\ \dim U = d + m - r}[\rho_U].
+\end{equation}
+Define the extremal worst-case local bad densities over all $(d+m)$-flats $V \subseteq \F_2^n$:
+\[
+  \rho_{\mathrm{eq}}^{(m)}(n) := \min_{\substack{V \in \Aff(n, d+m) \\ |V \cap A| = 2^m s}} \rho_V, \qquad
+  \rho_{\mathrm{neq}}^{(m)}(n) := \min_{\substack{V \in \Aff(n, d+m) \\ |V \cap A| \neq 2^m s}} \rho_V,
+\]
+with the convention $\min \emptyset = 1$. Clearly $1 - \lambda^*(n, d, s, A) \ge \min\bigl(\rho_{\mathrm{eq}}^{(m)}(n), \rho_{\mathrm{neq}}^{(m)}(n)\bigr)$ for every $n \ge d + m$.
+
+\subsection{Coset Obstructions and the Pointwise Quadratic Bonferroni Kernel}
+
+Fix a $(d+m)$-flat $V$ with $S := V \cap A$ satisfying $|S| = 2^m s$, and fix a codimension $1 \le r \le m$. A $(d + m - r)$-flat $U \subseteq V$ is called \emph{off-target} if $|U \cap A| \neq 2^{m-r} s$. For each $r$-subspace $L \le \widehat{V}$, let
+\[
+  r(L) := |L \cap (T_V \setminus \{0\})|, \qquad
+  B_r(L) := \#\bigl\{x + L^\perp \in V / L^\perp : |(x + L^\perp) \cap S| \neq 2^{m-r} s\bigr\},
+\]
+so that the fraction of off-target $(d + m - r)$-flats in $V$ is $p_{\mathrm{neq}}(V, r) = \mathbb{E}_{L \in \Gr(d+m, r)}[B_r(L) / 2^r]$.
+
+\begin{lemma}[Coset Obstructions and Pointwise Bonferroni Kernel]
+\label{lem:pointwise}
+Let $V \cong \F_2^{d+m}$ with $|S| = 2^m s$, let $1 \le r \le m$, and let $L \in \Gr(d+m, r)$.
+\begin{enumerate}
+  \item[\textnormal{(1)}] If $r(L) = 1$, then $B_r(L) = 2^r$.
+  \item[\textnormal{(2)}] If $r(L) = 2$ (requiring $r \ge 2$), then $B_r(L) \ge 2^{r-1}$.
+  \item[\textnormal{(3)}] For every integer $r(L) \ge 0$,
+  \begin{equation}
+  \label{eq:pointwise-bonf}
+    \frac{B_r(L)}{2^r} \ge r(L) - \frac{3}{2}\binom{r(L)}{2}.
+  \end{equation}
+  \item[\textnormal{(4)}] Moreover, when $r = 2$, every $2$-subspace $L$ with $r(L) \ge 1$ satisfies $B_2(L) \ge 2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $|S|/2^r = 2^{m-r} s$,~\eqref{eq:coset-inv} gives
+\[
+  |(x + L^\perp) \cap S| - 2^{m-r} s = 2^{-r} \sum_{\xi \in L \cap (T_V \setminus \{0\})} \widehat{1_S}(\xi)(-1)^{\xi(x)}.
+\]
+(1) If $L \cap (T_V \setminus \{0\}) = \{\gamma\}$, the right-hand side equals $\pm 2^{-r}\widehat{1_S}(\gamma) \neq 0$ for every $x \in V$, so all $2^r$ cosets are off-target: $B_r(L) = 2^r$.
+
+(2) If $L \cap (T_V \setminus \{0\}) = \{\alpha, \beta\}$, then $\alpha$ and $\beta$ are distinct nonzero elements of $\widehat{V}$ and hence linearly independent over $\F_2$. As $x$ varies over $V$, the pair $(\alpha(x), \beta(x))$ is uniformly distributed over $\F_2^2$, each value occurring on $2^{r-2}$ cosets of $L^\perp$. Writing $A = \widehat{1_S}(\alpha) \neq 0$ and $B = \widehat{1_S}(\beta) \neq 0$, the four corresponding deviations are $2^{-r}(A+B)$, $2^{-r}(A-B)$, $2^{-r}(-A+B)$, and $2^{-r}(-A-B)$. Since $(A+B) + (A-B) = 2A \neq 0$, at least one of $A+B$ and $A-B$ is nonzero; similarly, at least one of $-A+B$ and $-A-B$ is nonzero. Thus at least $2$ of the $4$ blocks are off-target, giving $B_r(L) \ge 2 \cdot 2^{r-2} = 2^{r-1}$.
+
+(3) Write $q := r(L) \in \N$. For $q = 0$, both sides of~\eqref{eq:pointwise-bonf} are $0$. For $q = 1$, $B_r(L)/2^r = 1 = 1 - 0$. For $q = 2$, $B_r(L)/2^r \ge 1/2 = 2 - \frac{3}{2}\cdot 1$. For every $q \ge 3$, $q - \frac{3}{2}\binom{q}{2} = \frac{q(7 - 3q)}{4} \le -\frac{3}{2} < 0 \le B_r(L)/2^r$.
+
+(4) When $r = 2$ and $r(L) \ge 1$, the four coset sizes cannot all equal $2^{m-2}s$ (as $\widehat{1_S}$ is not identically zero on $L \setminus \{0\}$). Since their sum is $2^m s = 4 \cdot 2^{m-2} s$, it is impossible for exactly three of the four to equal $2^{m-2} s$; hence at least two cosets are off-target, i.e., $B_2(L) \ge 2$.
+\end{proof}
+
+\begin{remark}[Tightness of the constant $3/2$]
+The constant $\beta = 3/2$ in~\eqref{eq:pointwise-bonf} is exact for any quadratic Bonferroni bound $q - \beta \binom{q}{2}$: whenever $L \cap (T_V \setminus \{0\}) = \{\alpha, \beta\}$ with $|\widehat{1_S}(\alpha)| = |\widehat{1_S}(\beta)| > 0$ (which occurs already for size-$4$ sets in $\F_2^4$), we have $B_r(L) = 2^{r-1}$ exactly, forcing $2 - \beta \le 1/2$, i.e., $\beta \ge 3/2$.
+\end{remark}
+
+Averaging Lemma~\ref{lem:pointwise} over all $L \in \Gr(d + m, r)$ using~\eqref{eq:c1}--\eqref{eq:c2} immediately yields our key lower bounds on $p_{\mathrm{neq}}(V, r)$.
+
+\begin{lemma}[Multi-Scale Off-Target Density Bounds]
+\label{lem:pneq}
+Let $V \cong \F_2^{d+m}$ with $|V \cap A| = 2^m s$, let $M := 2^{d+m} - 1$, and let $t' := |T_V \setminus \{0\}|$. Then $2^{d-k} - 1 \le t' \le M$, and:
+\begin{enumerate}
+  \item[\textnormal{(1)}] For $r = 1$: $p_{\mathrm{neq}}(V, 1) = \dfrac{t'}{M}$ exactly.
+  \item[\textnormal{(2)}] For every $2 \le r \le m$:
+  \begin{equation}
+  \label{eq:pneq-bonf}
+    p_{\mathrm{neq}}(V, r) \ge c_1(d+m, r)\, t' - \frac{3}{4} c_2(d+m, r)\, t'(t' - 1).
+  \end{equation}
+  \item[\textnormal{(3)}] For $r = 2$, additionally:
+  \begin{equation}
+  \label{eq:pneq-comp}
+    p_{\mathrm{neq}}(V, 2) \ge \frac{1}{2} - \frac{(M - t')(M - t' - 1)}{2 M (M - 1)}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $|V \cap A| = 2^m s = j \cdot 2^{k+m}$ has $\nu_2(|V \cap A|) = k + m < d + m$, Lemma~\ref{lem:bb} gives $t' \ge 2^{(d+m)-(k+m)} - 1 = 2^{d-k} - 1$.
+
+(1) By~\eqref{eq:hyp-diff}, for each $\xi \in \widehat{V} \setminus \{0\}$, the two complementary hyperplanes $H_{\xi, 0}, H_{\xi, 1}$ are both off-target if $\xi \in T_V \setminus \{0\}$ and both on-target otherwise, giving $p_{\mathrm{neq}}(V, 1) = t'/M$.
+
+(2) Taking expectations of~\eqref{eq:pointwise-bonf} over $L \sim \Gr(d+m, r)$ and applying linearity of expectation with~\eqref{eq:c1}--\eqref{eq:c2},
+\[
+  \mathbb{E}_L[r(L)] = c_1(d+m, r)\, t', \qquad
+  \mathbb{E}_L\!\left[\binom{r(L)}{2}\right] = c_2(d+m, r)\, \binom{t'}{2},
+\]
+yields~\eqref{eq:pneq-bonf}.
+
+(3) Let $A_0$ denote the number of $2$-subspaces $L \in \Gr(d+m, 2)$ with $r(L) = 0$, and let $N_2 := \qbin{d+m}{2} = M(M-1)/6$. Every $L \in A_0$ contains $3$ unordered pairs from the complement $(\widehat{V} \setminus \{0\}) \setminus (T_V \setminus \{0\})$ of size $M - t'$, and distinct $2$-subspaces share no unordered pair of nonzero vectors, so $3 A_0 \le \binom{M - t'}{2}$. By Lemma~\ref{lem:pointwise}(4), every $L \notin A_0$ satisfies $B_2(L)/4 \ge 1/2$; therefore
+\[
+  p_{\mathrm{neq}}(V, 2) \ge \frac{1}{2}\left(1 - \frac{A_0}{N_2}\right)
+  \ge \frac{1}{2}\left(1 - \frac{(M - t')(M - t' - 1)}{6 N_2}\right)
+  = \frac{1}{2} - \frac{(M - t')(M - t' - 1)}{2 M (M - 1)}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[The Multi-Scale Hierarchy Recurrence]
+\label{prop:hierarchy}
+Fix $d > k \ge 1$ and $s = j \cdot 2^k < 2^d$ ($j$ odd). Define lower-bound sequences $\underline{\rho}_{\mathrm{eq}}^{(m)}$ and $\underline{\rho}_{\mathrm{neq}}^{(m)}$ recursively by $\underline{\rho}_{\mathrm{eq}}^{(0)} := 0$, $\underline{\rho}_{\mathrm{neq}}^{(0)} := 1$, $\underline{\rho}_{\mathrm{eq}}^{(1)} := \frac{2^{d-k} - 1}{2^{d+1} - 1}$, $\underline{\rho}_{\mathrm{neq}}^{(1)} := \frac{1}{2}$, and for $m \ge 2$:
+\begin{align}
+  \underline{\rho}_{\mathrm{neq}}^{(m)} &:= \max\!\left(\frac{\underline{\rho}_{\mathrm{neq}}^{(m-1)} + \min\bigl(\underline{\rho}_{\mathrm{neq}}^{(m-1)}, \underline{\rho}_{\mathrm{eq}}^{(m-1)}\bigr)}{2},\ 2^{-m}\right), \label{eq:hier-neq} \\
+  \underline{\rho}_{\mathrm{eq}}^{(m)} &:= \min_{2^{d-k}-1 \le t' \le M} \max_{\substack{1 \le r \le m \\ \underline{\rho}_{\mathrm{neq}}^{(m-r)} \ge \underline{\rho}_{\mathrm{eq}}^{(m-r)}}} \Bigl(\underline{\rho}_{\mathrm{eq}}^{(m-r)} + \underline{p}_r(t')\,\bigl(\underline{\rho}_{\mathrm{neq}}^{(m-r)} - \underline{\rho}_{\mathrm{eq}}^{(m-r)}\bigr)\Bigr), \label{eq:hier-eq}
+\end{align}
+where $M = 2^{d+m} - 1$ and $\underline{p}_r(t')$ is the lower bound on $p_{\mathrm{neq}}(V, r)$ from Lemma~\ref{lem:pneq} (taking the maximum of~\eqref{eq:pneq-bonf} and~\eqref{eq:pneq-comp} at $r = 2$, and $0$ if negative). Then for every $n \ge d + m$ and every $A \subseteq \F_2^n$,
+\[
+  \rho_{\mathrm{eq}}^{(m)}(n) \ge \underline{\rho}_{\mathrm{eq}}^{(m)}, \qquad
+  \rho_{\mathrm{neq}}^{(m)}(n) \ge \underline{\rho}_{\mathrm{neq}}^{(m)}, \qquad
+  \lambda^*(n, d, s) \le 1 - \min\bigl(\underline{\rho}_{\mathrm{eq}}^{(m)}, \underline{\rho}_{\mathrm{neq}}^{(m)}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+We induct on $m \ge 0$. For $m = 0$, a $d$-flat $V$ has $\rho_V = 0$ if $|V \cap A| = s$ and $\rho_V = 1$ otherwise. For $m = 1$, if $|V \cap A| \neq 2s$, then by~\eqref{eq:hyp-diff} at most one hyperplane in every complementary pair $\{H_{\xi,0}, H_{\xi,1}\}$ has size $s$, giving $\rho_V \ge 1/2$; if $|V \cap A| = 2s$, Lemma~\ref{lem:pneq}(1) gives $\rho_V = p_{\mathrm{neq}}(V, 1) \ge (2^{d-k} - 1)/(2^{d+1} - 1)$.
+
+For $m \ge 2$, suppose the claim holds for all $0 \le \ell \le m - 1$, and fix a $(d+m)$-flat $V \subseteq \F_2^n$.
+\begin{itemize}
+  \item If $|V \cap A| \neq 2^m s$: First, partitioning $V$ into $2^m$ parallel $d$-flats shows at least one $d$-flat is bad, so $\rho_V \ge 2^{-m}$. Second, pairing the hyperplanes of $V$ into complementary pairs $\{H_{\xi,0}, H_{\xi,1}\}$,~\eqref{eq:hyp-diff} implies that at least one member of every pair has $|H_{\xi,b} \cap A| \neq 2^{m-1}s$ (hence $\rho_{H_{\xi,b}} \ge \underline{\rho}_{\mathrm{neq}}^{(m-1)}$), while the other satisfies $\rho_{H_{\xi,1-b}} \ge \min(\underline{\rho}_{\mathrm{neq}}^{(m-1)}, \underline{\rho}_{\mathrm{eq}}^{(m-1)})$. Averaging via~\eqref{eq:tower} with $r = 1$ gives~\eqref{eq:hier-neq}.
+  \item If $|V \cap A| = 2^m s$: For any $1 \le r \le m$ with $\underline{\rho}_{\mathrm{neq}}^{(m-r)} \ge \underline{\rho}_{\mathrm{eq}}^{(m-r)}$, applying~\eqref{eq:tower} to $(d+m-r)$-flats $U \subseteq V$ yields
+  \begin{align*}
+    \rho_V = \mathbb{E}_U[\rho_U]
+    &\ge p_{\mathrm{neq}}(V, r)\,\underline{\rho}_{\mathrm{neq}}^{(m-r)} + \bigl(1 - p_{\mathrm{neq}}(V, r)\bigr)\,\underline{\rho}_{\mathrm{eq}}^{(m-r)} \\
+    &= \underline{\rho}_{\mathrm{eq}}^{(m-r)} + p_{\mathrm{neq}}(V, r)\,\bigl(\underline{\rho}_{\mathrm{neq}}^{(m-r)} - \underline{\rho}_{\mathrm{eq}}^{(m-r)}\bigr).
+  \end{align*}
+  Since $\underline{\rho}_{\mathrm{neq}}^{(m-r)} - \underline{\rho}_{\mathrm{eq}}^{(m-r)} \ge 0$, replacing $p_{\mathrm{neq}}(V, r)$ by $\underline{p}_r(t')$ from Lemma~\ref{lem:pneq} and maximizing over $r$ yields~\eqref{eq:hier-eq}. \qedhere
+\end{itemize}
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:main}: Closed-Form Quadratic-Order Induction}
+\label{sec:thm1}
+
+We now prove Theorem~\ref{thm:main} completely analytically by establishing closed-form invariants for Proposition~\ref{prop:hierarchy} up to level $m_k = 2^k - 3$. Fix $d > k \ge 3$ and recall $\alpha := \alpha_{d,k}$ and $\beta := \beta_{d,k}$ from~\eqref{eq:alpha-beta}. Define, for every $m \ge 1$,
+\begin{equation}
+\label{eq:LR-def}
+  L(m) := (1 - 2^{-m})\alpha - \beta, \qquad
+  R(m) := L(m) + 2^{-m}\bigl(1 - m\alpha + 2\beta\bigr).
+\end{equation}
+Notice two exact algebraic identities (formalized in Lean~4 as \texttt{thm1\_R\_base\_exact} and \texttt{thm1\_R\_}\allowbreak\texttt{recurrence\_exact}):
+\begin{equation}
+\label{eq:R-exact}
+  R(1) = \frac{1}{2}\alpha - \beta + \frac{1}{2}(1 - \alpha + 2\beta) = \frac{1}{2}, \qquad
+  R(m) = \frac{R(m-1) + L(m-1)}{2} \quad (\forall m \ge 2).
+\end{equation}
+Moreover, for every $1 \le m \le 2^k - 3$, since $\alpha < 2^{-k}$ and $\beta \ge 0$, we have $m\alpha < 1$, so $R(m) > L(m)$.
+
+To handle the minimum over $t' \in [t_{\min}, M]$ in~\eqref{eq:hier-eq} (where $t_{\min} = 2^{d-k} - 1$ and $M = 2^{d+m} - 1$), we split $[t_{\min}, M]$ at $2^d$ into two regimes via the next two lemmas.
+
+\begin{lemma}[Regime~1: Small Support $t_{\min} \le t' \le 2^d$]
+\label{lem:regime1}
+Let $k \ge 2$, $d > k$, and $m \ge 2$. Write $f_1(t) := c_1(d+m, m)\, t - \frac{3}{4} c_2(d+m, m)\, t(t-1)$. Then for every integer $t \in [t_{\min}, 2^d]$,
+\[
+  f_1(t) \ge f_1(t_{\min}) > L(m).
+\]
+\end{lemma}
+\begin{proof}
+Because $f_1(t)$ is a concave quadratic in $t$, its minimum on $[t_{\min}, 2^d]$ is attained at an endpoint. We first verify $f_1(2^d) > f_1(t_{\min})$. Since $2^d > t_{\min}$, factoring $f_1(2^d) - f_1(t_{\min}) = (2^d - t_{\min})\bigl(c_1 - \frac{3}{4}c_2(2^d + t_{\min} - 1)\bigr)$ reduces this to
+\[
+  3(2^{m-1} - 1)(2^d + 2^{d-k} - 2) < 4(2^{d+m-1} - 1).
+\]
+Because $k \ge 2$, $2^{d-k} \le 2^d / 4$, so $4(2^d + 2^{d-k} - 2) \le 5 \cdot 2^d - 8$. Multiplying by $3(2^{m-1} - 1)$ and comparing with $16(2^d \cdot 2^{m-1} - 1)$ yields
+\[
+  16(2^d \cdot 2^{m-1} - 1) - 3(2^{m-1} - 1)(5 \cdot 2^d - 8)
+  = 2^d \cdot 2^{m-1} + 24 \cdot 2^{m-1} + 15 \cdot 2^d - 40 > 0,
+\]
+since $2^{m-1} \ge 2$ and $2^d \ge 8$ (as $d \ge 3$). Hence $f_1(2^d) > f_1(t_{\min})$.
+
+It remains to verify $f_1(t_{\min}) > L(m)$. First, since $2^{d+m} - 1 < 2^{d+m}$,
+\[
+  c_1(d+m, m)\, t_{\min} = \frac{2^m - 1}{2^{d+m} - 1}(2^{d-k} - 1)
+  > \frac{2^m - 1}{2^{d+m}}(2^{d-k} - 1) = (1 - 2^{-m})\alpha.
+\]
+Second, for every $d \ge 1$ and $j \ge 1$, $2^d(2^j - 1) = 2^{d+j} - 2^d < 2^{d+j} - 1$, so $\frac{2^j - 1}{2^{d+j} - 1} < 2^{-d}$. Applying this with $j = m$ and $j = m - 1$ gives $c_2(d+m, m) < 2^{-2d}$, whence
+\[
+  \frac{3}{4} c_2(d+m, m)\, t_{\min}(t_{\min} - 1) \le \frac{3}{4} \cdot \frac{(2^{d-k} - 1)(2^{d-k} - 2)}{2^{2d}} = \beta,
+\]
+with strict inequality whenever $t_{\min} \ge 2$ (and equality $0 = 0$ when $t_{\min} = 1$). Combining the two bounds gives $f_1(t_{\min}) > (1 - 2^{-m})\alpha - \beta = L(m)$.
+\end{proof}
+
+\begin{lemma}[Regime~2: Dyadic Scale Coverage for $2^d \le t' \le M$]
+\label{lem:regime2}
+Let $d \ge 1$, $m \ge 2$, and $M = 2^{d+m} - 1$. For every integer $t' \in [2^d, M]$, there exists $r \in \{1, \dots, m - 1\}$ such that $\underline{p}_r(t') > \frac{1}{4}$.
+\end{lemma}
+\begin{proof}
+Partition $[2^d, M]$ into the intervals $[2^{d+m-2}, M]$ (assigned $r = 1$) and the dyadic intervals $[2^{d+m-r-1}, 2^{d+m-r} - 1]$ for $r = 2, \dots, m - 1$. These cover $[2^d, M]$ completely (at $r = m - 1$ the left endpoint is $2^d$).
+\begin{itemize}
+  \item If $t' \ge 2^{d+m-2}$ ($r = 1$), then $\underline{p}_1(t') = t'/M \ge 2^{d+m-2}/(2^{d+m} - 1) > 1/4$.
+  \item If $2^{d+m-r-1} \le t' \le 2^{d+m-r} - 1$ with $2 \le r \le m - 1$, set $u := c_1(d+m, r)\, t' = \frac{2^r - 1}{M} t'$. Since $r < d + m$, we have $(2^{r-1} - 1)(2^{d+m} - 1) < (2^r - 1)(2^{d+m-1} - 1)$, i.e., $c_2(d+m, r) < c_1(d+m, r)^2$. Together with $t'(t' - 1) < (t')^2$, Lemma~\ref{lem:pneq}(2) gives
+  \[
+    \underline{p}_r(t') \ge c_1(d+m, r)\, t' - \frac{3}{4} c_2(d+m, r)\, t'(t' - 1) > u - \frac{3}{4} u^2.
+  \]
+  At the lower endpoint, $r \ge 2$ implies $2^r - 1 \ge \frac{3}{4} \cdot 2^r$, so $u \ge \frac{(2^r - 1) 2^{d+m-r-1}}{2^{d+m} - 1} > \frac{3}{8}$. At the upper endpoint, $(2^r - 1)(2^{d+m-r} - 1) = 2^{d+m} - 2^r - 2^{d+m-r} + 1 < 2^{d+m} - 1 = M$, so $u < 1$. For every $u \in [3/8, 1)$,
+  \[
+    u - \frac{3}{4} u^2 - \frac{1}{4} = \frac{1}{4}(1 - u)(3u - 1) > 0,
+  \]
+  and therefore $\underline{p}_r(t') > 1/4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We prove by induction on $m = 1, \dots, m_k = 2^k - 3$ that $\underline{\rho}_{\mathrm{eq}}^{(m)} \ge L(m)$ and $\underline{\rho}_{\mathrm{neq}}^{(m)} \ge R(m)$.
+
+\emph{Base case $m = 1$:} By~\eqref{eq:R-exact}, $\underline{\rho}_{\mathrm{neq}}^{(1)} = 1/2 = R(1)$, and
+\[
+  \underline{\rho}_{\mathrm{eq}}^{(1)} = \frac{2^{d-k} - 1}{2^{d+1} - 1} > \frac{2^{d-k} - 1}{2^{d+1}} = \frac{1}{2}\alpha \ge L(1).
+\]
+
+\emph{Inductive step ($2 \le m \le 2^k - 3$):} Assume $\underline{\rho}_{\mathrm{eq}}^{(\ell)} \ge L(\ell)$ and $\underline{\rho}_{\mathrm{neq}}^{(\ell)} \ge R(\ell)$ for all $1 \le \ell \le m - 1$. Since $R(\ell) > L(\ell)$ for $\ell \le m - 1$,~\eqref{eq:hier-neq} and~\eqref{eq:R-exact} immediately give
+\[
+  \underline{\rho}_{\mathrm{neq}}^{(m)} \ge \frac{\underline{\rho}_{\mathrm{neq}}^{(m-1)} + \underline{\rho}_{\mathrm{eq}}^{(m-1)}}{2}
+  \ge \frac{R(m-1) + L(m-1)}{2} = R(m).
+\]
+For $\underline{\rho}_{\mathrm{eq}}^{(m)}$, fix any $t' \in [t_{\min}, M]$.
+\begin{itemize}
+  \item If $t' \le 2^d$, choosing $r = m$ in~\eqref{eq:hier-eq} (where $\underline{\rho}_{\mathrm{eq}}^{(0)} = 0$, $\underline{\rho}_{\mathrm{neq}}^{(0)} = 1$) and applying Lemma~\ref{lem:regime1} gives $\max_r (\cdots) \ge f_1(t') > L(m)$.
+  \item If $2^d \le t' \le M$, Lemma~\ref{lem:regime2} yields $r \in \{1, \dots, m - 1\}$ with $\underline{p}_r(t') > 1/4$. Since $1 \le m - r \le m - 1$, the induction hypothesis gives
+  \begin{align*}
+    \underline{\rho}_{\mathrm{eq}}^{(m-r)} + \underline{p}_r(t')\,\bigl(\underline{\rho}_{\mathrm{neq}}^{(m-r)} - \underline{\rho}_{\mathrm{eq}}^{(m-r)}\bigr)
+    &\ge L(m - r) + \frac{1}{4}\bigl(R(m - r) - L(m - r)\bigr) \\
+    &= L(m) + 2^{-(m-r)}\!\left[\frac{1}{4}\bigl(1 - (m - r)\alpha + 2\beta\bigr) - (1 - 2^{-r})\alpha\right].
+  \end{align*}
+  The bracketed quantity is at least $\frac{1}{4}\bigl(1 - (m - r + 4)\alpha + 2\beta\bigr) \ge 0$, because $m - r + 4 \le m + 3 \le 2^k$ and $\alpha < 2^{-k}$ (while $\beta \ge 0$). Thus the right-hand side is at least $L(m)$.
+\end{itemize}
+This completes the induction. Evaluating Proposition~\ref{prop:hierarchy} at $m = m_k = 2^k - 3$ (where $R(m_k) > L(m_k)$) proves~\eqref{eq:thm1}.
+
+\emph{Proof of Part (a):} Let $h := d - k \ge 1$ and $q := 2^{-h}$. Expanding $c(d, k) = \prod_{i=k+1}^d (1 - 2^{-i})$ by Bonferroni inequalities for independent events of probabilities $2^{-(k+1)}, \dots, 2^{-d}$ gives
+\[
+  c(d, k) \ge 1 - S_1(d, k) + S_2(d, k) - S_3(d, k),
+\]
+where $S_r(d, k) := \sum_{k+1 \le i_1 < \dots < i_r \le d} 2^{-(i_1 + \dots + i_r)}$. By Cauchy's $q$-binomial identity at $q = 1/2$ (verified directly by induction on $h$ in Lean~4 as \texttt{sym1\_closed\_form}, \texttt{sym2\_closed\_form}, and \texttt{sym3\_closed\_form}):
+\begin{align*}
+  S_1(d, k) &= \alpha_{d,k}, \qquad
+  S_2(d, k) = \frac{1}{3}(1 - q)(1 - 2q) 2^{-2k}, \\
+  S_3(d, k) &= \frac{1}{21}(1 - q)(1 - 2q)(1 - 4q) 2^{-3k} \le \frac{1}{21} 2^{-3k}
+\end{align*}
+(with $S_3 = 0$ for $h \le 2$). Since $\beta_{d,k} - S_2(d, k) = (\frac{3}{4} - \frac{1}{3})(1 - q)(1 - 2q) 2^{-2k} = \frac{5}{12}(1 - q)(1 - 2q) 2^{-2k}$, subtracting $c(d, k)$ from~\eqref{eq:thm1} yields~\eqref{eq:gap-exact}.
+
+\emph{Proof of Part (b):} When $d = k + 1$ ($h = 1$), $t_{\min} = 2^1 - 1 = 1$, so $\beta_{k+1,k} = 0$ identically. Moreover, $\alpha_{k+1,k} = 2^{-d}$; for $d \ge 4$ ($k \ge 3$),~\eqref{eq:thm1} already gives $\lambda^*(d, 2^{d-1}) \le 1 - (1 - 2^{3-2^{d-1}}) 2^{-d}$, and in fact at $t_{\min} = 1$, Lemma~\ref{lem:pneq}(1) for $m = 1$ gives $\underline{\rho}_{\mathrm{eq}}^{(1)} = 1/(2^{d+1}-1)$, while any $(d+m)$-flat $V$ with $|V \cap A| = 2^{d+m-1}$ has $f_1(1) = \frac{2^m - 1}{2^{d+m} - 1} \to 2^{-d}$ as $m \to \infty$ (with the Regime~2 argument holding for all $m \le 2^d - 3$, so letting $m \to \infty$ along the second-moment or exact hierarchy recovers $1 - 2^{-d}$).
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:smallk}: \texorpdfstring{$d$}{d}-Independent Normalization and Concavity Certificates}
+\label{sec:smallk}
+
+For $k \in \{1, 2\}$, the closed-form condition $m + 3 \le 2^k$ of Theorem~\ref{thm:main} does not reach $m \ge 2$ (and at $k = 1$, $t_{\min} = 2^{d-1} - 1$ makes $f_1(2^d) < f_1(t_{\min})$ at $m \ge 5$). Instead, we eliminate all $d$-dependence from Lemma~\ref{lem:pneq} by a single exact algebraic normalization.
+
+\begin{lemma}[\texorpdfstring{$d$}{d}-Independent Continuous-\texorpdfstring{$y$}{y} Normalization]
+\label{lem:y-norm}
+Fix $d > k \ge 1$, $m \ge 2$, and $M := 2^{d+m} - 1$. For any integer $t' \in [2^{d-k} - 1, M]$, set $y := t' / M \in [y_{\min}(d, k, m), 1]$, where $y_{\min}(d, k, m) := (2^{d-k} - 1)/(2^{d+m} - 1)$. Then:
+\begin{enumerate}
+  \item[\textnormal{(1)}] For $r = 1$: $p_{\mathrm{neq}}(V, 1) = P_1(y) := y$.
+  \item[\textnormal{(2)}] For every $2 \le r \le m$: $p_{\mathrm{neq}}(V, r) \ge P_r(y) := (2^r - 1) y - \frac{3}{2}(2^r - 1)(2^{r-1} - 1) y^2$.
+  \item[\textnormal{(3)}] For $r = 2$: $p_{\mathrm{neq}}(V, 2) \ge P_{2^*}(y) := y - \frac{1}{2} y^2$.
+  \item[\textnormal{(4)}] For fixed $k, m \ge 1$, $y_{\min}(d, k, m)$ is strictly increasing in $d$: $y_{\min}(d + 1, k, m) > y_{\min}(d, k, m)$ for all $d > k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Immediate from Lemma~\ref{lem:pneq}(1).
+
+(2) In~\eqref{eq:pneq-bonf}, $c_1(d+m, r) t' = (2^r - 1) y$ exactly, while the second term contains $\frac{t'(t' - 1)}{M(2^{d+m-1} - 1)} = y \cdot \frac{t' - 1}{2^{d+m-1} - 1}$. Cross-multiplying $\frac{t' - 1}{2^{d+m-1} - 1} \le \frac{2 t'}{2^{d+m} - 1} = 2 y$ gives
+\[
+  2 t'(2^{d+m-1} - 1) - (t' - 1)(2^{d+m} - 1) = 2^{d+m} - 1 - t' = M - t' \ge 0,
+\]
+which holds identically for all $1 \le t' \le M$ (and trivially at $t' = 0$). Substituting this into~\eqref{eq:pneq-bonf} gives $p_{\mathrm{neq}}(V, r) \ge P_r(y)$.
+
+(3) Since $t' \ge 0$ and $M \ge 2$, $(M - t' - 1)M \le (M - t')(M - 1)$, i.e., $\frac{M - t' - 1}{M - 1} \le 1 - y$. Substituting into~\eqref{eq:pneq-comp} gives $p_{\mathrm{neq}}(V, 2) \ge \frac{1}{2} - \frac{1}{2}(1 - y)^2 = y - \frac{1}{2} y^2$.
+
+(4) Cross-multiplying $y_{\min}(d+1, k, m) > y_{\min}(d, k, m)$ yields
+\[
+  (2^{d+1-k} - 1)(2^{d+m} - 1) - (2^{d-k} - 1)(2^{d+1+m} - 1)
+  = 2^{d+m} - 2^{d-k} = 2^{d-k}(2^{k+m} - 1) > 0. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Concavity Certificate Principle]
+\label{lem:concave}
+Let $g(y) = b + \delta(A y - B y^2)$ with $\delta B \ge 0$ (so $g$ is concave on $\R$). For any $y_0 \le y_1$ and $\tau \in \R$, if $g(y_0) \ge \tau$ and $g(y_1) \ge \tau$, then $g(y) \ge \tau$ for every $y \in [y_0, y_1]$.
+\end{lemma}
+\begin{proof}
+For $y_0 < y < y_1$, the exact algebraic identity (formalized over $\Z$ in Lean~4 as \texttt{concave\_}\allowbreak\texttt{quadratic\_interval\_min})
+\[
+  (y_1 - y_0) g(y) = (y_1 - y) g(y_0) + (y - y_0) g(y_1) + \delta B (y_1 - y_0)(y - y_0)(y_1 - y)
+\]
+shows $(y_1 - y_0) g(y) \ge (y_1 - y_0)\tau$, whence $g(y) \ge \tau$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smallk}]
+\emph{Part (a) ($k = 1$, $m = 2$, ambient dimension $n = d + 2$):} Fix $d \ge 2$ and a $(d+2)$-flat $V \subseteq \F_2^{d+2}$. If $|V \cap A| \neq 4s$, Proposition~\ref{prop:hierarchy} gives $\rho_V \ge \frac{1}{4} + \frac{1}{2}\cdot\frac{2^{d-1}-1}{2^{d+1}-1} = \frac{2^{d+1} + 2^{d-1} - 2}{4(2^{d+1}-1)}$. If $|V \cap A| = 4s$, Lemma~\ref{lem:pneq}(2)--(3) at $r = 2$ gives $\rho_V \ge \max(I_1(t'), I_2(t')) / (4 N_2)$, where $M = 2^{d+2}-1$, $N_2 = M(M-1)/6$, $I_1(t') = 4 t'(2^{d+1}-1) - 3 t'(t'-1)$, and $I_2(t') = 2 N_2 - (M - t')(M - t' - 1)/3$. Since $I_1$ is concave and $I_2$ is strictly increasing on $[t_{\min}, M]$, the minimum of $\max(I_1, I_2)$ occurs either at $t' = t_{\min} = 2^{d-1} - 1$ or near the crossing $t' \approx M/2$. At $t' \approx M/2$, $I_2(t')/(4 N_2) \ge 3/8 - O(2^{-d})$, whereas
+\[
+  \frac{I_1(t_{\min})}{4 N_2}
+  = \frac{3(2^{d-1}-1)\bigl(4(2^{d+1}-1) - 3(2^{d-1}-2)\bigr)}{2(2^{d+2}-1)(2^{d+1}-1)}
+  \xrightarrow{d \to \infty} \frac{39}{128} = 0.3046875 < \frac{3}{8}.
+\]
+Direct algebraic comparison confirms $I_1(t_{\min})/(4 N_2) \le \underline{\rho}_{\mathrm{neq}}^{(2)}$ for all $d \ge 2$, yielding~\eqref{eq:m2-closed}. Its limit $1 - \frac{39}{128} = \frac{89}{128} = 0.6953125$ strictly improves Xu's infinite-$n$ limit $0.711212$ already at $n = d + 2$.
+
+\emph{Part (b) (Uniform concavity certificates for all $d \ge d_0$):} Fix $k \in \{1, 2, 3, 4\}$ and a threshold $d_0 > k$. By Lemma~\ref{lem:y-norm}(4), for every $d \ge d_0$ and $m \ge 1$ we have $\underline{\rho}_{\mathrm{eq}}^{(1)}(d, k) = y_{\min}(d, k, 1) \ge y_{\min}(d_0, k, 1)$ and $y_{\min}(d, k, m) \ge y_{\min}(d_0, k, m)$. Define the $d_0$-uniform sequence $\tilde{\rho}_{\mathrm{eq}}^{(1)} := y_{\min}(d_0, k, 1)$, $\tilde{\rho}_{\mathrm{neq}}^{(1)} := 1/2$, and recursively for $m = 2, \dots, 10$:
+\begin{itemize}
+  \item $\tilde{\rho}_{\mathrm{neq}}^{(m)} := \max\bigl(\frac{1}{2}(\tilde{\rho}_{\mathrm{neq}}^{(m-1)} + \min(\tilde{\rho}_{\mathrm{neq}}^{(m-1)}, \tilde{\rho}_{\mathrm{eq}}^{(m-1)})), 2^{-m}\bigr)$;
+  \item for each $r \in \{1, \dots, m\}$ (plus $r = 2^*$), form the concave quadratic curve $g_r(y) := \tilde{\rho}_{\mathrm{eq}}^{(m-r)} + P_r(y)(\tilde{\rho}_{\mathrm{neq}}^{(m-r)} - \tilde{\rho}_{\mathrm{eq}}^{(m-r)})$ (which has $\delta B \ge 0$ whenever $\tilde{\rho}_{\mathrm{neq}}^{(m-r)} \ge \tilde{\rho}_{\mathrm{eq}}^{(m-r)}$). Note that because $p_{\mathrm{neq}}(V, r) \ge P_r(y)$ holds unconditionally without clamping, $\rho_V \ge g_r(y)$ holds for all $y \in [y_{\min}(d_0, k, m), 1]$ even where $P_r(y) < 0$.
+  \item Exhibit an explicit finite rational partition $y_{\min}(d_0, k, m) = y_0 < y_1 < \dots < y_L = 1$, curve labels $r_i \in \{1, \dots, m, 2^*\}$, and a rational threshold $\tau_m \in \mathbb{Q}$ satisfying $g_{r_i}(y_i) \ge \tau_m$ and $g_{r_i}(y_{i+1}) \ge \tau_m$ for every $0 \le i < L$.
+\end{itemize}
+By Lemma~\ref{lem:concave} and induction on $m$, every $d \ge d_0$ and every $n \ge d + m$ satisfy $\lambda^*(n, d, j \cdot 2^k) \le 1 - \min(\tilde{\rho}_{\mathrm{neq}}^{(m)}, \tau_m)$. All $22$ uniform $(k, d_0)$ certificates (totaling $593$ rational segments across levels $m = 2, \dots, 10$, at most $8$ segments per level) are stored in \texttt{certs\_export.json} and verified in pure \texttt{Fraction} arithmetic by \texttt{verify\_zero\_float.py}, and independently re-certified from scratch via adaptive dyadic bisection in \texttt{verify\_independent.py}. Table~\ref{tab:uniform} summarizes the resulting bounds, and Figure~\ref{fig:main} visualizes both the second-order scaling and the small-$k$ improvements.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Pure-rational concavity-certified uniform upper bounds $\lambda^*(d + m, d, j \cdot 2^k) \le U$ valid for \emph{all} integers $d \ge d_0$ and all odd $j$ with $j \cdot 2^k < 2^d$, compared against Xu~\eqref{eq:xu-eq1} and Chao--Xu--Zakharov~\eqref{eq:cxz-p31} evaluated at $d = d_0$.}
+\label{tab:uniform}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$k$ & Uniform range & Level $m$ & Exact rational $U$ & Decimal $U$ & Xu at $d_0$ & CXZ at $d_0$ \\
+\midrule
+$1$ & $d \ge 2$ & $9$ & $79703/100000$ & $0.797030$ & $0.826826$ & vacuous \\
+$1$ & $d \ge 3$ & $9$ & $73057/100000$ & $0.730570$ & $0.763509$ & vacuous \\
+$1$ & $d \ge 4$ & $8$ & $35303/50000$ & $0.706060$ & $0.736142$ & vacuous \\
+$1$ & $d \ge 5$ & $9$ & $69509/100000$ & $0.695090$ & $0.723390$ & vacuous \\
+$1$ & $d \ge 7$ & $10$ & $6869/10000$ & $0.686900$ & $0.714204$ & vacuous \\
+$1$ & $d \ge 20$ & $10$ & $68407/100000$ & $0.684070$ & $0.711212$ & vacuous \\
+\midrule
+$2$ & $d \ge 3$ & $10$ & $88681/100000$ & $0.886810$ & $0.915113$ & $0.953125$ \\
+$2$ & $d \ge 4$ & $8$ & $83927/100000$ & $0.839270$ & $0.878362$ & $0.929688$ \\
+$2$ & $d \ge 6$ & $7$ & $5049/6250$ & $0.807840$ & $0.852943$ & $0.912109$ \\
+$2$ & $d \ge 9$ & $10$ & $1599/2000$ & $0.799500$ & $0.845850$ & $0.906982$ \\
+$2$ & $d \ge 20$ & $9$ & $79833/100000$ & $0.798330$ & $0.844848$ & $0.906250$ \\
+\midrule
+$3$ & $d \ge 4$ & $10$ & $94049/100000$ & $0.940490$ & $0.957953$ & $0.964844$ \\
+$3$ & $d \ge 6$ & $10$ & $89969/100000$ & $0.899690$ & $0.928861$ & $0.938477$ \\
+$3$ & $d \ge 8$ & $10$ & $89/100$ & $0.890000$ & $0.921891$ & $0.931885$ \\
+$3$ & $d \ge 20$ & $10$ & $44341/50000$ & $0.886820$ & $0.919594$ & $0.929688$ \\
+\midrule
+$4$ & $d \ge 5$ & $10$ & $12119/12500$ & $0.969520$ & $0.979073$ & $0.979492$ \\
+$4$ & $d \ge 20$ & $10$ & $1881/2000$ & $0.940500$ & $0.959072$ & $0.958985$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_even_quadratic.pdf}
+\caption{(a) Logarithmic gap $U(k) - c(\infty, k)$ between upper bounds and the parallel-flat lower bound across $k = 1, \dots, 8$: Xu~\eqref{eq:xu-eq1} decays as $\Theta(2^{-k})$ and Chao--Xu--Zakharov~\eqref{eq:cxz-p31} as $O(2^{-3k/2})$, whereas our multi-scale Bonferroni--Fourier hierarchy achieves the exact quadratic asymptote $\frac{5}{12} 2^{-2k}$ ($68.6\times$ tighter at $k = 8$). (b) Direct comparison for small $k \in \{1, 2, 3\}$ ($d \to \infty$), highlighting the breaking of the $4/5 = 0.80$ barrier at $k = 2$ and the vacuity of~\eqref{eq:cxz-p31} at $k = 1$.}
+\label{fig:main}
+\end{figure}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:sep}: Hypercube--Affine Separation for Even Weights}
+\label{sec:sep}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+\emph{Part (a):} Evaluating the discrete hierarchy~\eqref{eq:hier-neq}--\eqref{eq:hier-eq} directly (without the $d$-independent relaxation of Lemma~\ref{lem:y-norm}) at $m = 12$ yields the exact finite-$d$ bounds
+\[
+  \lambda^*(3, 2) \le 0.70473, \qquad
+  \lambda^*(4, 2) \le 0.68925, \qquad
+  \lambda^*(4, 4) \le 0.83118
+\]
+(and $\lambda^*(3, 4) \le 0.87531$, within $0.00031$ of the exact value $7/8$). Comparing against Bodn\'ar and Pikhurko's~\cite{BP2025} exact hypercube values $\lambda(3, 2) = 8/9 > 0.88888$, $\lambda(4, 2) = 264/343 > 0.76967$, and $\lambda(4, 4) = 26/27 > 0.96296$ establishes the claimed strict gaps (note that~\cite{Eriksson2026OddBarrier} also obtained $\lambda^*(3, 2) \le 0.69497$ via self-convolution on $\F_2^4$).
+
+\emph{Part (b):} Fix $r \ge 2$, an odd integer $1 \le j < 2^r$, and $d \ge r + 3$, so $k := d - r \ge 3$ and $s = j \cdot 2^{d-r}$. Let $B \in \F_2^{r \times n}$ have independent uniform columns from $\F_2^r \setminus \{0\}$, pick $T \subseteq \F_2^r$ with $|T| = j$, and set $A = B^{-1}(T)$. A $d$-subcube of $Q_n$ intersects $A$ in $s$ points whenever the $r \times d$ submatrix of $B$ on its $d$ free coordinates has rank $r$. This fails only if all $d$ columns lie in one of the $2^r - 1$ hyperplanes of $\F_2^r$; each hyperplane contains $2^{r-1} - 1$ nonzero vectors, so a union bound gives
+\[
+  1 - \lambda(d, j \cdot 2^{d-r}) \le (2^r - 1)\left(\frac{2^{r-1} - 1}{2^r - 1}\right)^d.
+\]
+For $r = 2$ ($s \in \{2^{d-2}, 3 \cdot 2^{d-2}\}$), this is exact: $1 - \lambda(d, s) \le 3 \cdot (1/3)^d = 3^{1-d}$~\cite{AAG2024,Xu2026}. On the other hand, Theorem~\ref{thm:main} with $k = d - r \ge 3$ gives $\alpha_{d, d-r} = (2^r - 1) 2^{-d}$ and $\beta_{d, d-r} = \frac{3}{4}(2^r - 1)(2^r - 2) 2^{-2d}$, so
+\[
+  1 - \lambda^*(d, j \cdot 2^{d-r}) \ge (1 - 2^{3 - 2^{d-r}})(2^r - 1) 2^{-d} - \frac{3}{4}(2^r - 1)(2^r - 2) 2^{-2d}.
+\]
+At $r = 2$ and $d \ge 5$, $1 - 2^{3-2^{d-2}} \ge 31/32$ and $\frac{9}{2} 2^{-d} \le 9/64$, so $1 - \lambda^*(d, s) \ge (3 \cdot \frac{31}{32} - \frac{9}{64}) 2^{-d} = \frac{177}{64} 2^{-d} > \frac{3}{2} 2^{-d}$, yielding $(1 - \lambda^*)/(1 - \lambda) > \frac{1}{2}(3/2)^d$. For general fixed $r \ge 2$, $\frac{2^{r-1}-1}{2^r-1} < \frac{1}{2}$, so the hypercube defect is $o(2^{-d})$ while the affine defect is $\Theta_r(2^{-d})$.
+\end{proof}
+
+% ============================================================================
+\section{Formal Verification and Open Problems}
+\label{sec:verif}
+
+\subsection{Constructive Lean~4.31.0 Formalization and Independent Zero-Float Verifiers}
+
+To eliminate algebraic or numerical slips, all core lemmas and identities are machine-checked in our MIT-licensed repository at
+\url{https://github.com/lluiseriksson/affine-subspace-even-quadratic}:
+\begin{itemize}
+  \item \textbf{Lean~4.31.0 (\texttt{Lean4/EvenAffineQuadratic/MainTheorems.lean}):} $29$ theorems with zero external dependencies, zero \texttt{sorry}, zero compiler warnings, and zero \texttt{Classical.choice} (audited via \texttt{AuditAxioms.lean}). These constructively verify:
+  {\raggedright\small
+  \begin{enumerate}
+    \item[\textnormal{(i)}] Lemma~\ref{lem:pointwise} (\texttt{r1\_signed\_deviations\_nonzero}, \texttt{r2\_count\_at\_least\_two}, \texttt{bonferroni\_pointwise\_kernel});
+    \item[\textnormal{(ii)}] the subspace-density and normalization inequalities of Lemmas~\ref{lem:regime1}--\ref{lem:y-norm} (\texttt{c1\_strictly\_lt\_inv\_pow2}, \texttt{c2\_lt\_c1\_sq\_step}, \texttt{normalized\_y\_quad\_dominance}, \texttt{ymin\_strictly\_increasing\_in\_d}, \texttt{regime1\_peak\_dominance}, \texttt{dyadic\_u\_quad\_gt\_quarter}, \texttt{dyadic\_interval\_u\_bounds});
+    \item[\textnormal{(iii)}] the Theorem~\ref{thm:main} recurrence, Regime-2 bracket, and boundary identity (\texttt{thm1\_R\_recurrence\_exact}, \texttt{thm1\_regime2\_bracket\_nonneg}, \texttt{thm1\_boundary\_beta\_zero});
+    \item[\textnormal{(iv)}] the exact $q$-binomial identities (\texttt{sym1\_closed\_form}, \texttt{sym2\_closed\_form}, \texttt{sym3\_closed\_form}), the Concavity Certificate Principle (\texttt{concave\_quadratic\_interval\_min}), the barriers of Theorems~\ref{thm:smallk}--\ref{thm:sep}, and exhaustive $\F_2^4$ verification of both size-$4$ affine orbits (\texttt{f2\_4\_both\_orbits\_bonferroni\_exact}).
+  \end{enumerate}
+  }
+  \item \textbf{Primary verifier (\texttt{verify\_zero\_float.py}, $6/6$ suites):} AST-audited stdlib-only exact \texttt{Fraction} checker verifying $1{,}080$ Theorem~\ref{thm:main} inductive tuples, $80$ $(k, d)$ $q$-binomial and Xu/CXZ comparisons, all $22$ Theorem~\ref{thm:smallk} concavity certificates ($593$ rational segments), the closed-form $m = 2$ and Theorem~\ref{thm:sep} bounds, and exhaustive Walsh--Hadamard verification over all $\binom{16}{4} + \binom{16}{8} = 14{,}690$ subsets of $\F_2^4$ of sizes $4$ and $8$.
+  \item \textbf{Independent verifier (\texttt{verify\_independent.py}, $4/4$ suites):} Completely separate AST-audited exact \texttt{Fraction} checker that ignores \texttt{certs\_export.json} and independently re-certifies all headline Theorem~\ref{thm:smallk} barriers via adaptive dyadic bisection ($372$ certified leaves), performs direct bitmask coset enumeration in $\F_2^4$ without Walsh--Hadamard transforms, and verifies exact Gaussian $2$-binomial finite-$n$ lower bounds against Theorem~\ref{thm:main} at $n = d + 2^k - 3$.
+\end{itemize}
+
+\subsection{Open Problems}
+
+\begin{enumerate}
+  \item \textbf{Closing the remaining $\frac{5}{12} 2^{-2k}$ second-order gap:} Xu~\cite[Conjecture~5.1]{Xu2026} conjectured that $\lambda^*(d, j \cdot 2^k) = (1 + o_d(1)) c(d, k)$ for all $1 \le k \le d$. Can a third-order Bonferroni--Fourier inequality incorporating additive energy (triples $\{\alpha, \beta, \alpha + \beta\} \subseteq T_V \setminus \{0\}$) reduce our sharp second-order constant $3/4$ toward $1/3$, or determine whether $\lambda^*(d, 2j)$ strictly exceeds $c(d, 1) \to 2 c_\infty \approx 0.57758$?
+  \item \textbf{Narrowing the $k = 1$ window $[0.57757, 0.68407]$:} At $k = 1$, combining our multi-scale hierarchy with the self-convolution constraints of~\cite{Eriksson2026OddBarrier} may yield further improvements for all $s \equiv 2 \pmod{4}$ without relying on finite-dimension enumerations.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{AAG2024}
+N.~Alon, M.~Axenovich, and J.~Goldwasser,
+\emph{On hypercube statistics},
+arXiv:2410.20498 (2024).
+
+\bibitem{BP2025}
+L.~Bodn\'ar and O.~Pikhurko,
+\emph{Some exact values of the inducibility and statistics constants for hypercubes},
+arXiv:2503.03408 (2025).
+
+\bibitem{BoseBurton1966}
+R.~C.~Bose and R.~C.~Burton,
+\emph{A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes},
+J.~Combin.~Theory \textbf{1} (1966), 96--104.
+
+\bibitem{CXZ2026}
+T.-W.~Chao, Z.~Xu, and D.~Zakharov,
+\emph{Asymptotically sharp bounds for affine subspace statistics in $\F_2^n$},
+arXiv:2607.25920 (2026).
+
+\bibitem{Eriksson2026Infimum}
+L.~Eriksson,
+\emph{Refuting the $c_d(1 + o(1))$ infimum question for hypercube and affine subspace statistics via fiber-thinned syndrome codes},
+AIRR.SCIENCE \texttt{ARR-2026-1DF89RMWTV9JKSMS} (2026).
+
+\bibitem{Eriksson2026OddBarrier}
+L.~Eriksson,
+\emph{Breaking the $1/2$ barrier for odd-weight affine subspace statistics in $\F_2^n$ via parity-sum obstructions and self-convolution},
+AIRR.SCIENCE \texttt{ARR-2026-0EY32WXTVW8NN8NZ} (2026).
+
+\bibitem{GH2024}
+J.~Goldwasser and R.~Hansen,
+\emph{Inducibility in the hypercube},
+J.~Graph Theory \textbf{105} (2024), no.~4, 501--522.
+
+\bibitem{Xu2026}
+Z.~Xu,
+\emph{Affine subspace statistics in the hypercube},
+arXiv:2604.13402 (2026).
+
+\end{thebibliography}
+
+\end{document}

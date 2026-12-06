@@ -24,6 +24,10 @@ import EvenAffineQuadratic.MainTheorems
 #print axioms EvenAffineQuadratic.sym3_closed_form
 #print axioms EvenAffineQuadratic.second_order_gap_coeff
 #print axioms EvenAffineQuadratic.concave_quadratic_interval_min
+#print axioms EvenAffineQuadratic.thm2a_m2_regime1_endpoint
+#print axioms EvenAffineQuadratic.thm2a_m2_crossing_dominance
+#print axioms EvenAffineQuadratic.thm2a_m2_neq_dominance
+#print axioms EvenAffineQuadratic.thm3b_full_deficit_inequality
 #print axioms EvenAffineQuadratic.k1_m2_asymptotic_89_128
 #print axioms EvenAffineQuadratic.thm2_barrier_checks
 #print axioms EvenAffineQuadratic.thm3_hypercube_affine_even_separation

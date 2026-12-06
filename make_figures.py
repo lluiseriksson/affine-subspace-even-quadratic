@@ -152,7 +152,11 @@ def main():
     cxz_labels = ["", r"$0.9063$", r"$0.9297$"]
     for i in range(3):
         ax2.text(x[i] - 1.5 * w, lb_vals[i] + 0.006, lb_labels[i], ha="center", va="bottom", fontsize=7.2, color="#1E6B40")
-        ax2.text(x[i] - 0.5 * w, our_vals[i] + 0.006, our_labels[i], ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#1B4F72")
+        if i == 1:
+            # Place k=2 value cleanly inside top of bar in crisp white bold so it never touches the y=0.80 line
+            ax2.text(x[i] - 0.5 * w, our_vals[i] - 0.012, our_labels[i], ha="center", va="top", fontsize=7.0, fontweight="bold", color="white")
+        else:
+            ax2.text(x[i] - 0.5 * w, our_vals[i] + 0.006, our_labels[i], ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#1B4F72")
         ax2.text(x[i] + 0.5 * w, xu_vals[i] + 0.006, xu_labels[i], ha="center", va="bottom", fontsize=7.2, color="#444444")
         if i >= 1:
             ax2.text(x[i] + 1.5 * w, cxz_vals[i] + 0.006, cxz_labels[i], ha="center", va="bottom", fontsize=7.2, color="#A93226")

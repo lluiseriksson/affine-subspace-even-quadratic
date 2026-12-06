@@ -41,4 +41,4 @@ jobs:
             echo "ERROR: Forbidden axiom detected!"
             exit 1
           fi
-          echo "PASS: 29/29 theorems constructively verified with 0 Classical.choice and 0 sorryAx."
+          echo "PASS: 33/33 theorems constructively verified with 0 Classical.choice and 0 sorryAx."

@@ -83,6 +83,7 @@ def independent_certify_uniform(k, d0, target_ub, max_m=10):
         for r in range(1, m + 1):
             base = rho_eq[m - r]
             delta = rho_neq[m - r] - rho_eq[m - r]
+            assert delta >= 0, f"Concavity guard failed: delta={delta} < 0"
             if r == 1:
                 curves.append((base, delta, Fraction(1), Fraction(0)))
             else:

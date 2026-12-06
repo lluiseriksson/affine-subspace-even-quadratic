@@ -1,12 +1,13 @@
 /-
   EvenAffineQuadratic/MainTheorems.lean
-  Constructive, dependency-free Lean 4.31.0 formalization of the core algebraic,
-  combinatorial, and inductive theorems for:
+  Constructive, dependency-free Lean 4.31.0 formalization of the algebraic,
+  pointwise-Bonferroni, subspace-normalization, q-binomial, concavity-certificate,
+  and boundary/separation pillars for:
     "Quadratic-Order Sharp Bounds for Even-Weight Affine Subspace Statistics
      in F_2^n via a Multi-Scale Bonferroni-Fourier Hierarchy"
     Lluis Eriksson (2026), AIRR ID: ARR-2026-6EXR6BCV149TARQD
 
-  All 29 theorems are proved constructively with zero `sorry`, zero warnings,
+  All 33 theorems are proved constructively with zero `sorry`, zero warnings,
   and zero `Classical.choice` (audited via `AuditAxioms.lean`).
 -/
 
@@ -421,9 +422,10 @@ theorem dyadic_interval_u_bounds (d m r t : Nat) (hd : d ≥ 1) (hr : r ≥ 2) (
     have hlt := prod_sub1_lt_aux (2 ^ r) (2 ^ (d + m - r)) h2r hpos2
     rw [hdm2]; omega
 
-/-- Theorem 1 Base Identity: R(1) = L(1) + (1 - alpha + 2*beta)/2 = 1/2. -/
-theorem thm1_R_base_exact (α β : Int) :
-    (α - 2 * β) + (2 - α + 2 * β) = 2 := by
+/-- Theorem 1 Base Identity: at unit scale S (representing 1),
+    L(1) = α/2 - β and R(1) = L(1) + (S - α + 2*β)/2 = S/2 (i.e. 2*R(1) = S). -/
+theorem thm1_R_base_exact (S α β : Int) :
+    (α - 2 * β) + (S - α + 2 * β) = S := by
   omega
 
 /-- Theorem 1 Exact Recurrence Identity: R(m) = (R(m-1) + L(m-1))/2 (scaled by 2^m). -/
@@ -785,6 +787,156 @@ theorem concave_quadratic_interval_min (a b c y0 y y1 τ : Int)
       rw [Int.mul_sub] at hpos
       omega
 
+/-- Theorem 2(a) Regime-1 endpoint dominance for ALL d >= 2:
+    At t0 = 2^(d+1) - 1 and t_min = 2^(d-1) - 1,
+      4*(2^(d+1) - 1) > 3*(2^(d+1) + 2^(d-1) - 3),
+    proving I_1(t0) > I_1(t_min) so I_1(t) >= I_1(t_min) on [t_min, t0]. -/
+theorem thm2a_m2_regime1_endpoint (d : Nat) (hd : d ≥ 2) :
+    4 * (2 ^ (d + 1) - 1) > 3 * (2 ^ (d + 1) + 2 ^ (d - 1) - 3) := by
+  have h1 : 2 ^ (d + 1) = 4 * 2 ^ (d - 1) := by
+    have : d + 1 = (d - 1) + 2 := by omega
+    conv => lhs; rw [this]
+    rw [Nat.pow_add]; simp only [Nat.pow_succ, Nat.pow_zero]; omega
+  have hpos : 2 ^ (d - 1) ≥ 2 := by
+    have h := Nat.pow_le_pow_right (by omega : 0 < 2) (show 1 ≤ d - 1 by omega)
+    omega
+  rw [h1]; omega
+
+/-- Helper for Theorem 2(a) cross-multiplied comparison (a = 2^(d-1) >= 2). -/
+private theorem thm2a_quad_aux (a : Nat) (ha : a ≥ 2) :
+    4 * ((4 * a - 1) * (12 * a - 2)) > 4 * (3 * (a - 1) * (13 * a + 2)) ∧
+    4 * ((8 * a - 1) * (6 * a - 3)) > 4 * (3 * (a - 1) * (13 * a + 2)) := by
+  have h1 : 4 * ((4 * a - 1) * (12 * a - 2)) > 4 * (3 * (a - 1) * (13 * a + 2)) := by
+    apply Int.ofNat_lt.mp
+    have hL : ((4 * (3 * (a - 1) * (13 * a + 2)) : Nat) : Int) =
+        12 * ((a : Int) - 1) * (13 * (a : Int) + 2) := by
+      rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_mul, Int.natCast_add, Int.natCast_mul,
+          Int.natCast_sub (by omega : 1 ≤ a)]
+      have : (4 : Int) * (3 * ((a : Int) - 1) * (13 * (a : Int) + 2)) =
+             12 * ((a : Int) - 1) * (13 * (a : Int) + 2) := by
+        rw [← Int.mul_assoc 4 (3 * ((a : Int) - 1)), ← Int.mul_assoc 4 3 ((a : Int) - 1)]; rfl
+      exact this
+    have hR : ((4 * ((4 * a - 1) * (12 * a - 2)) : Nat) : Int) =
+        4 * ((4 * (a : Int) - 1) * (12 * (a : Int) - 2)) := by
+      rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_sub (by omega : 1 ≤ 4 * a),
+          Int.natCast_sub (by omega : 2 ≤ 12 * a), Int.natCast_mul, Int.natCast_mul]; rfl
+    change ((4 * (3 * (a - 1) * (13 * a + 2)) : Nat) : Int) <
+           ((4 * ((4 * a - 1) * (12 * a - 2)) : Nat) : Int)
+    rw [hL, hR]
+    have hEL : 12 * ((a : Int) - 1) * (13 * (a : Int) + 2) =
+        156 * ((a : Int) * (a : Int)) - 132 * (a : Int) - 24 := by
+      have hs : 12 * ((a : Int) - 1) = 12 * (a : Int) - 12 := by omega
+      rw [hs, Int.sub_mul, Int.mul_add, Int.mul_add]
+      have h156 : 12 * (a : Int) * (13 * (a : Int)) = 156 * ((a : Int) * (a : Int)) := by
+        rw [Int.mul_assoc 12 (a : Int) (13 * (a : Int)), Int.mul_comm (a : Int) (13 * (a : Int)),
+            Int.mul_assoc 13 (a : Int) (a : Int), ← Int.mul_assoc 12 13 ((a : Int) * (a : Int))]
+        rfl
+      rw [h156]; omega
+    have hER : 4 * ((4 * (a : Int) - 1) * (12 * (a : Int) - 2)) =
+        192 * ((a : Int) * (a : Int)) - 80 * (a : Int) + 8 := by
+      have hmid : (4 * (a : Int) - 1) * (12 * (a : Int) - 2) =
+          48 * ((a : Int) * (a : Int)) - 20 * (a : Int) + 2 := by
+        rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.one_mul]
+        have h48 : 4 * (a : Int) * (12 * (a : Int)) = 48 * ((a : Int) * (a : Int)) := by
+          rw [Int.mul_assoc 4 (a : Int) (12 * (a : Int)), Int.mul_comm (a : Int) (12 * (a : Int)),
+              Int.mul_assoc 12 (a : Int) (a : Int), ← Int.mul_assoc 4 12 ((a : Int) * (a : Int))]
+          rfl
+        rw [h48]; omega
+      rw [hmid]; omega
+    have ha2 : (a : Int) * (a : Int) ≥ 4 := by
+      have : ((a : Int) - 2) * ((a : Int) - 2) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
+      have : ((a : Int) - 2) * ((a : Int) - 2) = (a : Int) * (a : Int) - 4 * (a : Int) + 4 := by
+        rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]; omega
+      omega
+    rw [hEL, hER]; omega
+  have h2 : 4 * ((8 * a - 1) * (6 * a - 3)) > 4 * (3 * (a - 1) * (13 * a + 2)) := by
+    apply Int.ofNat_lt.mp
+    have hL : ((4 * (3 * (a - 1) * (13 * a + 2)) : Nat) : Int) =
+        12 * ((a : Int) - 1) * (13 * (a : Int) + 2) := by
+      rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_mul, Int.natCast_add, Int.natCast_mul,
+          Int.natCast_sub (by omega : 1 ≤ a)]
+      have : (4 : Int) * (3 * ((a : Int) - 1) * (13 * (a : Int) + 2)) =
+             12 * ((a : Int) - 1) * (13 * (a : Int) + 2) := by
+        rw [← Int.mul_assoc 4 (3 * ((a : Int) - 1)), ← Int.mul_assoc 4 3 ((a : Int) - 1)]; rfl
+      exact this
+    have hR : ((4 * ((8 * a - 1) * (6 * a - 3)) : Nat) : Int) =
+        4 * ((8 * (a : Int) - 1) * (6 * (a : Int) - 3)) := by
+      rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_sub (by omega : 1 ≤ 8 * a),
+          Int.natCast_sub (by omega : 3 ≤ 6 * a), Int.natCast_mul, Int.natCast_mul]; rfl
+    change ((4 * (3 * (a - 1) * (13 * a + 2)) : Nat) : Int) <
+           ((4 * ((8 * a - 1) * (6 * a - 3)) : Nat) : Int)
+    rw [hL, hR]
+    have hEL : 12 * ((a : Int) - 1) * (13 * (a : Int) + 2) =
+        156 * ((a : Int) * (a : Int)) - 132 * (a : Int) - 24 := by
+      have hs : 12 * ((a : Int) - 1) = 12 * (a : Int) - 12 := by omega
+      rw [hs, Int.sub_mul, Int.mul_add, Int.mul_add]
+      have h156 : 12 * (a : Int) * (13 * (a : Int)) = 156 * ((a : Int) * (a : Int)) := by
+        rw [Int.mul_assoc 12 (a : Int) (13 * (a : Int)), Int.mul_comm (a : Int) (13 * (a : Int)),
+            Int.mul_assoc 13 (a : Int) (a : Int), ← Int.mul_assoc 12 13 ((a : Int) * (a : Int))]
+        rfl
+      rw [h156]; omega
+    have hER : 4 * ((8 * (a : Int) - 1) * (6 * (a : Int) - 3)) =
+        192 * ((a : Int) * (a : Int)) - 120 * (a : Int) + 12 := by
+      have hmid : (8 * (a : Int) - 1) * (6 * (a : Int) - 3) =
+          48 * ((a : Int) * (a : Int)) - 30 * (a : Int) + 3 := by
+        rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.one_mul]
+        have h48 : 8 * (a : Int) * (6 * (a : Int)) = 48 * ((a : Int) * (a : Int)) := by
+          rw [Int.mul_assoc 8 (a : Int) (6 * (a : Int)), Int.mul_comm (a : Int) (6 * (a : Int)),
+              Int.mul_assoc 6 (a : Int) (a : Int), ← Int.mul_assoc 8 6 ((a : Int) * (a : Int))]
+          rfl
+        rw [h48]; omega
+      rw [hmid]; omega
+    have ha2 : (a : Int) * (a : Int) ≥ 4 := by
+      have : ((a : Int) - 2) * ((a : Int) - 2) ≥ 0 := Int.mul_nonneg (by omega) (by omega)
+      have : ((a : Int) - 2) * ((a : Int) - 2) = (a : Int) * (a : Int) - 4 * (a : Int) + 4 := by
+        rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]; omega
+      omega
+    rw [hEL, hER]; omega
+  exact ⟨h1, h2⟩
+
+/-- Theorem 2(a) crossing dominance (for ALL d >= 2):
+    I_2(t0)/(4*N_2) > I_1(t_min)/(4*N_2), where t0 = 2^(d+1) - 1. -/
+theorem thm2a_m2_crossing_dominance (d : Nat) (hd : d ≥ 2) :
+    (2 ^ (d + 1) - 1) * (3 * 2 ^ (d + 1) - 2) >
+    3 * (2 ^ (d - 1) - 1) * (4 * (2 ^ (d + 1) - 1) - 3 * (2 ^ (d - 1) - 2)) := by
+  have h1 : 2 ^ (d + 1) = 4 * 2 ^ (d - 1) := by
+    have : d + 1 = (d - 1) + 2 := by omega
+    conv => lhs; rw [this]
+    rw [Nat.pow_add]; simp only [Nat.pow_succ, Nat.pow_zero]; omega
+  have hpos : 2 ^ (d - 1) ≥ 2 := by
+    have h := Nat.pow_le_pow_right (by omega : 0 < 2) (show 1 ≤ d - 1 by omega)
+    omega
+  rw [h1]
+  have hlin : 4 * (4 * 2 ^ (d - 1) - 1) - 3 * (2 ^ (d - 1) - 2) = 13 * 2 ^ (d - 1) + 2 := by omega
+  have h3 : 3 * (4 * 2 ^ (d - 1)) - 2 = 12 * 2 ^ (d - 1) - 2 := by omega
+  rw [hlin, h3]
+  have ⟨hq, _⟩ := thm2a_quad_aux (2 ^ (d - 1)) hpos
+  omega
+
+/-- Theorem 2(a) off-target dominance (for ALL d >= 2):
+    rho_neq^(2) = (2^(d+1) + 2^d - 3)/(4*(2^(d+1) - 1)) > I_1(t_min)/(4*N_2). -/
+theorem thm2a_m2_neq_dominance (d : Nat) (hd : d ≥ 2) :
+    (2 ^ (d + 2) - 1) * (2 ^ (d + 1) + 2 ^ d - 3) >
+    3 * (2 ^ (d - 1) - 1) * (4 * (2 ^ (d + 1) - 1) - 3 * (2 ^ (d - 1) - 2)) := by
+  have h1 : 2 ^ (d + 1) = 4 * 2 ^ (d - 1) := by
+    have : d + 1 = (d - 1) + 2 := by omega
+    conv => lhs; rw [this]
+    rw [Nat.pow_add]; simp only [Nat.pow_succ, Nat.pow_zero]; omega
+  have h2 : 2 ^ (d + 2) = 8 * 2 ^ (d - 1) := by
+    have : d + 2 = (d - 1) + 3 := by omega
+    conv => lhs; rw [this]
+    rw [Nat.pow_add]; simp only [Nat.pow_succ, Nat.pow_zero]; omega
+  have h3 : 2 ^ d = 2 * 2 ^ (d - 1) := pow2_pred_mul2 d (by omega)
+  have hpos : 2 ^ (d - 1) ≥ 2 := by
+    have h := Nat.pow_le_pow_right (by omega : 0 < 2) (show 1 ≤ d - 1 by omega)
+    omega
+  rw [h1, h2, h3]
+  have hlin : 4 * (4 * 2 ^ (d - 1) - 1) - 3 * (2 ^ (d - 1) - 2) = 13 * 2 ^ (d - 1) + 2 := by omega
+  have hsum : 4 * 2 ^ (d - 1) + 2 * 2 ^ (d - 1) - 3 = 6 * 2 ^ (d - 1) - 3 := by omega
+  rw [hlin, hsum]
+  have ⟨_, hq⟩ := thm2a_quad_aux (2 ^ (d - 1)) hpos
+  omega
+
 /-- Exact k = 1, m = 2 (ambient dimension n = d + 2) asymptotic threshold 89/128 = 0.6953125. -/
 theorem k1_m2_asymptotic_89_128 :
     3 * 16 - 9 = 39 ∧ 128 - 39 = 89 ∧ 89 * 1000000 < 711212 * 128 := by
@@ -824,6 +976,19 @@ theorem thm3_exponential_deficit_separation (d : Nat) (hd : d ≥ 5) :
   have heq : d = (d - 5) + 5 := by omega
   rw [heq]
   exact hshift (d - 5)
+
+/-- Theorem 3(b) full multiplicative deficit separation (d >= 5, s = 2^(d-2)):
+    177 * 3^(d-1) > 96 * 2^d and 177 > 96 (so (177/64)*2^(-d) > (3/2)*2^(-d) = (1/2)*(3/2)^d * 3^(1-d)). -/
+theorem thm3b_full_deficit_inequality (d : Nat) (hd : d ≥ 5) :
+    177 * 3 ^ (d - 1) > 96 * 2 ^ d ∧ 177 > 96 := by
+  have hpow : 3 * 3 ^ (d - 1) = 3 ^ d := by
+    have : d = (d - 1) + 1 := by omega
+    conv => rhs; rw [this]
+    rw [Nat.pow_succ]; omega
+  have hexp := thm3_exponential_deficit_separation d hd
+  constructor
+  · omega
+  · decide
 
 /-! ### Part 6: Constructive Finite-Space Verification in F_2^4 (|S| = 4) -/
 

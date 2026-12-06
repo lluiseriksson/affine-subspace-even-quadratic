@@ -283,7 +283,7 @@ def test_theorem2_concavity_certificates(certs):
 
 
 def test_m2_and_separation():
-    # Closed-form m = 2 (n = d + 2) bound for k = 1 beats Xu's infinite-n Eq. (1) for ALL d >= 2!
+    # Closed-form m = 2 (n = d + 2) bound for k = 1 (corrected Eq. (6) denominator 4*(2^{d+2}-1)*(2^{d+1}-1))
     xu_inf_k1 = Fraction(711211, 1000000)
     for d in range(2, 25):
         M = (1 << (d + 2)) - 1
@@ -291,23 +291,119 @@ def test_m2_and_separation():
         t_min = (1 << (d - 1)) - 1
         i1 = 4 * t_min * ((1 << (d + 1)) - 1) - 3 * t_min * (t_min - 1)
         rho_eq = Fraction(i1, 4 * N2)
-        # Check crossing around M//2 gives >= rho_eq
-        for tt in range(max(t_min, M // 2 - 4), min(M, M // 2 + 5)):
-            v1 = 4 * tt * ((1 << (d + 1)) - 1) - 3 * tt * (tt - 1)
-            v2 = 2 * N2 - (M - tt) * (M - tt - 1) // 3
-            assert Fraction(max(v1, v2), 4 * N2) >= rho_eq
+        # Verify exact equality with the expanded closed-form formula in Theorem 2(a) Eq. (6)
+        rho_eq_formula = Fraction(
+            3 * ((1 << (d - 1)) - 1) * (4 * ((1 << (d + 1)) - 1) - 3 * ((1 << (d - 1)) - 2)),
+            4 * ((1 << (d + 2)) - 1) * ((1 << (d + 1)) - 1),
+        )
+        assert rho_eq == rho_eq_formula, f"Eq. (6) formula mismatch at d={d}"
+        # Verify exact split-point proof at t0 = 2^(d+1) - 1 = (M-1)//2
+        t0 = (1 << (d + 1)) - 1
+        i1_t0 = 4 * t0 * ((1 << (d + 1)) - 1) - 3 * t0 * (t0 - 1)
+        i2_t0 = 2 * N2 - (M - t0) * (M - t0 - 1) // 3
+        assert i1_t0 > i1 and i2_t0 > i1
+        rho_neq2 = Fraction((1 << (d + 1)) + (1 << d) - 3, 4 * ((1 << (d + 1)) - 1))
+        assert rho_neq2 == Fraction(1, 4) + Fraction((1 << (d - 1)) - 1, 2 * ((1 << (d + 1)) - 1))
+        assert rho_neq2 > rho_eq
         ub_m2 = 1 - rho_eq
-        assert ub_m2 < xu_eq1(d, 1, terms=50), f"m=2 did not beat Xu at d={d}"
-        if d >= 7:
-            assert ub_m2 < xu_inf_k1
+        assert ub_m2 < xu_eq1(d, 1, terms=50), f"m=2 did not beat Xu(d, 1) at d={d}"
+        if d >= 5:
+            assert ub_m2 < xu_inf_k1, f"m=2 did not beat Xu(oo, 1) at d={d}"
     # Asymptotic m=2 limit for k=1 is 89/128
     assert Fraction(1) - (Fraction(3, 8) - Fraction(9, 128)) == Fraction(89, 128)
     assert Fraction(89, 128) < xu_inf_k1
 
-    # Theorem 3 finite-d exact separations against Bodnar-Pikhurko (2025)
-    assert Fraction(8, 9) > Fraction(70473, 100000)
-    assert Fraction(264, 343) > Fraction(68925, 100000)
-    assert Fraction(26, 27) > Fraction(83118, 100000)
+    # Theorem 1(b) boundary d = k + 1 extended induction to m = 2^d - 3 (for d = 3..8)
+    for d in range(3, 9):
+        k = d - 1
+        alpha = Fraction(1, 1 << d)
+        m_ext = min((1 << d) - 3, 24)
+        for m in range(2, m_ext + 1):
+            Lm = (1 - Fraction(1, 1 << m)) * alpha
+            for r in range(1, m):
+                Lmr = (1 - Fraction(1, 1 << (m - r))) * alpha
+                Rmr = Lmr + Fraction(1, 1 << (m - r)) * (1 - (m - r) * alpha)
+                assert Lmr + Fraction(1, 4) * (Rmr - Lmr) >= Lm
+
+    # Theorem 3(a) EXACT discrete Proposition 1 m = 12 verification (NOT hardcoded!)
+    def exact_discrete_prop1(d, k, max_m=12):
+        rho_neq = {0: Fraction(1), 1: Fraction(1, 2)}
+        rho_eq = {0: Fraction(0), 1: Fraction((1 << (d - k)) - 1, (1 << (d + 1)) - 1)}
+        for m in range(2, max_m + 1):
+            rn = (rho_neq[m - 1] + min(rho_neq[m - 1], rho_eq[m - 1])) / 2
+            rho_neq[m] = max(rn, Fraction(1, 1 << m))
+            M = (1 << (d + m)) - 1
+            t_min = (1 << (d - k)) - 1
+            # Build exact discrete concave curves on integer t in [t_min, M]
+            curves = []
+            for r in range(1, m + 1):
+                lo_v = min(rho_neq[m - r], rho_eq[m - r])
+                delta = max(rho_neq[m - r] - rho_eq[m - r], Fraction(0))
+                if r == 1:
+                    curves.append((lo_v, delta, "1", M, 0, 0))
+                else:
+                    c1 = Fraction((1 << r) - 1, M)
+                    c2 = Fraction(((1 << r) - 1) * ((1 << (r - 1)) - 1), M * ((1 << (d + m - 1)) - 1))
+                    curves.append((lo_v, delta, "poly", c1, c2, 0))
+                    if r == 2:
+                        curves.append((lo_v, delta, "comp2", M, 0, 0))
+
+            def eval_c(c, t):
+                lo_v, delta, kind, a1, a2, _ = c
+                if kind == "1":
+                    p = Fraction(t, a1)
+                elif kind == "poly":
+                    p = a1 * t - Fraction(3, 4) * a2 * t * (t - 1)
+                else:
+                    p = Fraction(1, 2) - Fraction((a1 - t) * (a1 - t - 1), 2 * a1 * (a1 - 1))
+                return lo_v + delta * p
+
+            # Certify the exact discrete minimum over ALL integers t in [t_min, M] via pure-Fraction
+            # concavity bisection over integer intervals [a, b]: if ONE concave curve satisfies
+            # g(a) >= tau and g(b) >= tau, then g(t) >= tau for ALL integers t in [a, b]!
+            def certify_discrete(tau):
+                stack = [(t_min, M)]
+                while stack:
+                    a, b = stack.pop()
+                    ok = False
+                    for c in curves:
+                        if eval_c(c, a) >= tau and eval_c(c, b) >= tau:
+                            ok = True
+                            break
+                    if not ok:
+                        if a == b:
+                            return False
+                        mid = (a + b) // 2
+                        stack.append((mid + 1, b))
+                        stack.append((a, mid))
+                return True
+
+            # Binary search largest multiple of 1/1000000 certifiable on ALL integers [t_min, M]
+            lo_i = int(rho_eq[m - 1] * 1000000)
+            hi_i = int(rho_neq[m] * 1000000) + 1
+            best_tau = Fraction(lo_i, 1000000)
+            while lo_i <= hi_i:
+                mid_i = (lo_i + hi_i) // 2
+                cand = Fraction(mid_i, 1000000)
+                if certify_discrete(cand):
+                    best_tau = cand
+                    lo_i = mid_i + 1
+                else:
+                    hi_i = mid_i - 1
+            assert certify_discrete(best_tau)
+            rho_eq[m] = best_tau
+        best_rho = max(min(rho_neq[m], rho_eq[m]) for m in range(1, max_m + 1))
+        return 1 - best_rho
+
+    ub_3_2 = exact_discrete_prop1(3, 1, max_m=12)
+    ub_4_2 = exact_discrete_prop1(4, 1, max_m=12)
+    ub_4_4 = exact_discrete_prop1(4, 2, max_m=12)
+    ub_3_4 = exact_discrete_prop1(3, 2, max_m=12)
+    assert ub_3_2 <= Fraction(70473, 100000) < Fraction(8, 9)
+    assert ub_4_2 <= Fraction(68925, 100000) < Fraction(264, 343)
+    assert ub_4_4 <= Fraction(83118, 100000) < Fraction(26, 27)
+    assert ub_3_4 <= Fraction(87531, 100000)
+
     # Exponential deficit separation for s = 2^(d-2), d = 5..20
     for d in range(5, 21):
         k = d - 2
@@ -316,7 +412,7 @@ def test_m2_and_separation():
         m_opt = (1 << k) - 3
         aff_deficit_lb = (1 - Fraction(1, 1 << m_opt)) * alpha - beta
         hyp_deficit_ub = Fraction(3, 3 ** d)
-        assert aff_deficit_lb > hyp_deficit_ub
+        assert aff_deficit_lb > Fraction(1, 2) * (Fraction(3, 2) ** d) * hyp_deficit_ub
     return True
 
 
